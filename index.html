@@ -1,0 +1,1648 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>class RocketLazyLoadScripts{constructor(){this.triggerEvents=["keydown","mousedown","mousemove","touchmove","touchstart","touchend","wheel"],this.userEventHandler=this._triggerListener.bind(this),this.touchStartHandler=this._onTouchStart.bind(this),this.touchMoveHandler=this._onTouchMove.bind(this),this.touchEndHandler=this._onTouchEnd.bind(this),this.clickHandler=this._onClick.bind(this),this.interceptedClicks=[],window.addEventListener("pageshow",t=>{this.persisted=t.persisted}),window.addEventListener("DOMContentLoaded",()=>{this._preconnect3rdParties()}),this.delayedScripts={normal:[],async:[],defer:[]},this.trash=[],this.allJQueries=[]}_addUserInteractionListener(t){if(document.hidden){t._triggerListener();return}this.triggerEvents.forEach(e=>window.addEventListener(e,t.userEventHandler,{passive:!0})),window.addEventListener("touchstart",t.touchStartHandler,{passive:!0}),window.addEventListener("mousedown",t.touchStartHandler),document.addEventListener("visibilitychange",t.userEventHandler)}_removeUserInteractionListener(){this.triggerEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!0})),document.removeEventListener("visibilitychange",this.userEventHandler)}_onTouchStart(t){"HTML"!==t.target.tagName&&(window.addEventListener("touchend",this.touchEndHandler),window.addEventListener("mouseup",this.touchEndHandler),window.addEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.addEventListener("mousemove",this.touchMoveHandler),t.target.addEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"onclick","rocket-onclick"),this._pendingClickStarted())}_onTouchMove(t){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler),t.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"rocket-onclick","onclick"),this._pendingClickFinished()}_onTouchEnd(t){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler)}_onClick(t){t.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"rocket-onclick","onclick"),this.interceptedClicks.push(t),t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),this._pendingClickFinished()}_replayClicks(){window.removeEventListener("touchstart",this.touchStartHandler,{passive:!0}),window.removeEventListener("mousedown",this.touchStartHandler),this.interceptedClicks.forEach(t=>{t.target.dispatchEvent(new MouseEvent("click",{view:t.view,bubbles:!0,cancelable:!0}))})}_waitForPendingClicks(){return new Promise(t=>{this._isClickPending?this._pendingClickFinished=t:t()})}_pendingClickStarted(){this._isClickPending=!0}_pendingClickFinished(){this._isClickPending=!1}_renameDOMAttribute(t,e,r){t.hasAttribute&&t.hasAttribute(e)&&(event.target.setAttribute(r,event.target.getAttribute(e)),event.target.removeAttribute(e))}_triggerListener(){this._removeUserInteractionListener(this),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",this._loadEverythingNow.bind(this)):this._loadEverythingNow()}_preconnect3rdParties(){let t=[];document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(e=>{if(e.hasAttribute("src")){let r=new URL(e.src).origin;r!==location.origin&&t.push({src:r,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this._batchInjectResourceHints(t,"preconnect")}async _loadEverythingNow(){this.lastBreath=Date.now(),this._delayEventListeners(this),this._delayJQueryReady(this),this._handleDocumentWrite(),this._registerAllDelayedScripts(),this._preloadAllScripts(),await this._loadScriptsFromList(this.delayedScripts.normal),await this._loadScriptsFromList(this.delayedScripts.defer),await this._loadScriptsFromList(this.delayedScripts.async);try{await this._triggerDOMContentLoaded(),await this._triggerWindowLoad()}catch(t){console.error(t)}window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this._waitForPendingClicks().then(()=>{this._replayClicks()}),this._emptyTrash()}_registerAllDelayedScripts(){document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _transformScript(t){return new Promise((await this._littleBreath(),navigator.userAgent.indexOf("Firefox/")>0||""===navigator.vendor)?e=>{let r=document.createElement("script");[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),r.setAttribute(e,t.nodeValue))}),t.text&&(r.text=t.text),r.hasAttribute("src")?(r.addEventListener("load",e),r.addEventListener("error",e)):(r.text=t.text,e());try{t.parentNode.replaceChild(r,t)}catch(i){e()}}:async e=>{function r(){t.setAttribute("data-rocket-status","failed"),e()}try{let i=t.getAttribute("data-rocket-type"),n=t.getAttribute("data-rocket-src");t.text,i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",function r(){t.setAttribute("data-rocket-status","executed"),e()}),t.addEventListener("error",r),n?(t.removeAttribute("data-rocket-src"),t.src=n):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}catch(s){r()}})}async _loadScriptsFromList(t){let e=t.shift();return e&&e.isConnected?(await this._transformScript(e),this._loadScriptsFromList(t)):Promise.resolve()}_preloadAllScripts(){this._batchInjectResourceHints([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}_batchInjectResourceHints(t,e){var r=document.createDocumentFragment();t.forEach(t=>{let i=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(i){let n=document.createElement("link");n.href=i,n.rel=e,"preconnect"!==e&&(n.as="script"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),r.appendChild(n),this.trash.push(n)}}),document.head.appendChild(r)}_delayEventListeners(t){let e={};function r(t,r){!function t(r){!e[r]&&(e[r]={originalFunctions:{add:r.addEventListener,remove:r.removeEventListener},eventsToRewrite:[]},r.addEventListener=function(){arguments[0]=i(arguments[0]),e[r].originalFunctions.add.apply(r,arguments)},r.removeEventListener=function(){arguments[0]=i(arguments[0]),e[r].originalFunctions.remove.apply(r,arguments)});function i(t){return e[r].eventsToRewrite.indexOf(t)>=0?"rocket-"+t:t}}(t),e[t].eventsToRewrite.push(r)}function i(t,e){let r=t[e];Object.defineProperty(t,e,{get:()=>r||function(){},set(i){t["rocket"+e]=r=i}})}r(document,"DOMContentLoaded"),r(window,"DOMContentLoaded"),r(window,"load"),r(window,"pageshow"),r(document,"readystatechange"),i(document,"onreadystatechange"),i(window,"onload"),i(window,"onpageshow")}_delayJQueryReady(t){let e;function r(r){if(r&&r.fn&&!t.allJQueries.includes(r)){r.fn.ready=r.fn.init.prototype.ready=function(e){return t.domReadyFired?e.bind(document)(r):document.addEventListener("rocket-DOMContentLoaded",()=>e.bind(document)(r)),r([])};let i=r.fn.on;r.fn.on=r.fn.init.prototype.on=function(){if(this[0]===window){function t(t){return t.split(" ").map(t=>"load"===t||0===t.indexOf("load.")?"rocket-jquery-load":t).join(" ")}"string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=t(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(e=>{delete Object.assign(arguments[0],{[t(e)]:arguments[0][e]})[e]})}return i.apply(this,arguments),this},t.allJQueries.push(r)}e=r}r(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){r(t)}})}async _triggerDOMContentLoaded(){this.domReadyFired=!0,await this._littleBreath(),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),window.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),document.dispatchEvent(new Event("rocket-readystatechange")),await this._littleBreath(),document.rocketonreadystatechange&&document.rocketonreadystatechange()}async _triggerWindowLoad(){await this._littleBreath(),window.dispatchEvent(new Event("rocket-load")),await this._littleBreath(),window.rocketonload&&window.rocketonload(),await this._littleBreath(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this._littleBreath();let t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this._littleBreath(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}_handleDocumentWrite(){let t=new Map;document.write=document.writeln=function(e){let r=document.currentScript;r||console.error("WPRocket unable to document.write this: "+e);let i=document.createRange(),n=r.parentElement,s=t.get(r);void 0===s&&(s=r.nextSibling,t.set(r,s));let a=document.createDocumentFragment();i.setStart(a,0),a.appendChild(i.createContextualFragment(e)),n.insertBefore(a,s)}}async _littleBreath(){Date.now()-this.lastBreath>45&&(await this._requestAnimFrame(),this.lastBreath=Date.now())}async _requestAnimFrame(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}_emptyTrash(){this.trash.forEach(t=>t.remove())}static run(){let t=new RocketLazyLoadScripts;t._addUserInteractionListener(t)}}RocketLazyLoadScripts.run();</script>
+	
+		<script type="rocketlazyloadscript">
+      if(typeof window.typebotWpUser === "undefined"){
+      window.typebotWpUser = {
+          "WP ID":"0",
+          "WP Username":"",
+          "WP Email":"",
+          "WP First name":"",
+          "WP Last name":""
+        }
+      }
+      </script><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	
+	<!-- This site is optimized with the Yoast SEO Premium plugin v18.3 (Yoast SEO v18.5) - https://yoast.com/wordpress/plugins/seo/ -->
+	<title>Intensivo 2025 - iQuímica - A Química Direto até Você</title>
+	<link rel="canonical" href="https://iquimica.com.br/extensivo-2025/">
+	<meta property="og:locale" content="pt_BR">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Intensivo 2025">
+	<meta property="og:description" content="NOSSA CONDIÇÃO ESPECIAL ACABA EM: HORAS MINUTOS SEGUNDOS Você estáRead More">
+	<meta property="og:url" content="https://iquimica.com.br/extensivo-2025/">
+	<meta property="og:site_name" content="iQuímica - A Química Direto até Você">
+	<meta property="article:modified_time" content="2025-09-15T14:44:11+00:00">
+	<meta property="og:image" content="images/logo_iquimica_wide-1024x305.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:label1" content="Est. tempo de leitura">
+	<meta name="twitter:data1" content="7 minutos">
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://iquimica.com.br/#website","url":"https://iquimica.com.br/","name":"iQuímica - A Química Direto até Você","description":"Curso online de Química","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://iquimica.com.br/?s={search_term_string}"},"query-input":"required name=search_term_string"}],"inLanguage":"pt-BR"},{"@type":"ImageObject","@id":"https://iquimica.com.br/extensivo-2025/#primaryimage","inLanguage":"pt-BR","url":"https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide.png","contentUrl":"https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide.png","width":2958,"height":882},{"@type":"WebPage","@id":"https://iquimica.com.br/extensivo-2025/#webpage","url":"https://iquimica.com.br/extensivo-2025/","name":"Intensivo 2025 - iQuímica - A Química Direto até Você","isPartOf":{"@id":"https://iquimica.com.br/#website"},"primaryImageOfPage":{"@id":"https://iquimica.com.br/extensivo-2025/#primaryimage"},"datePublished":"2025-01-14T18:12:49+00:00","dateModified":"2025-09-15T14:44:11+00:00","breadcrumb":{"@id":"https://iquimica.com.br/extensivo-2025/#breadcrumb"},"inLanguage":"pt-BR","potentialAction":[{"@type":"ReadAction","target":["https://iquimica.com.br/extensivo-2025/"]}]},{"@type":"BreadcrumbList","@id":"https://iquimica.com.br/extensivo-2025/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Intensivo 2025"}]}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel="dns-prefetch" href="//js.hs-scripts.com">
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="alternate" type="application/rss+xml" title="Feed para iQuímica - A Química Direto até Você �" href="https://iquimica.com.br/feed/">
+<link rel="alternate" type="application/rss+xml" title="Feed de comentários para iQuímica - A Química Direto até Você �" href="https://iquimica.com.br/comments/feed/">
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+/* <![CDATA[ */
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/15.0.3\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/15.0.3\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/iquimica.com.br\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.7.4"}};
+/*! This file is auto-generated */
+!function(i,n){var o,s,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),r=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===r[t]})}function u(e,t,n){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\uddfa\ud83c\uddf3","\ud83c\uddfa\u200b\ud83c\uddf3")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!n(e,"\ud83d\udc26\u200d\u2b1b","\ud83d\udc26\u200b\u2b1b")}return!1}function f(e,t,n){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):i.createElement("canvas"),a=r.getContext("2d",{willReadFrequently:!0}),o=(a.textBaseline="top",a.font="600 32px Arial",{});return e.forEach(function(e){o[e]=t(a,e,n)}),o}function t(e){var t=i.createElement("script");t.src=e,t.defer=!0,i.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",s=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){i.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"}),a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=function(e){c(n=e.data),a.terminate(),t(n)})}catch(e){}c(n=f(s,u,p))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
+/* ]]> */
+</script>
+<style id="cf-frontend-style-inline-css" type="text/css">
+@font-face {
+	font-family: 'OPERA';
+	font-style: normal;
+	font-weight: 400;
+	src: url('fonts/Opera-Demo.otf') format('OpenType');
+}
+@font-face {
+	font-family: 'Xhers';
+	font-style: normal;
+	font-weight: 400;
+	src: url('fonts/Xhers-Regular-Italic.otf') format('OpenType'),
+		url('fonts/Xhers-Regular.otf') format('OpenType');
+}
+@font-face {
+	font-family: 'Xhers';
+	font-style: normal;
+	font-weight: 400;
+	src: url('fonts/Xhers-Regular-Italic.otf') format('OpenType'),
+		url('fonts/Xhers-Regular.otf') format('OpenType');
+}
+</style>
+<style id="wp-emoji-styles-inline-css" type="text/css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<style id="classic-theme-styles-inline-css" type="text/css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<style id="global-styles-inline-css" type="text/css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel="stylesheet" id="olmo-fonts-css" href="//fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="bootstrap-css" href="css/bootstrap.css" type="text/css" media="all">
+<link rel="stylesheet" id="owl-carousel-css" href="css/owl.carousel.min.css" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="magnific-popup-css" href="css/magnific-popup.css" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="olmo-fade-down-css" href="css/fade-down.css" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="olmo-menu-css" href="css/menu.css" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="animate-css" href="css/animate.css" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="olmo-custom-icon-css" href="css/custom-icon.css" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="olmo-styles-css" href="css/styles.css" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="olmo-responsive-css" href="css/responsive.css" type="text/css" media="all">
+<link rel="stylesheet" id="olmo-style-css" href="css/style.css" type="text/css" media="all">
+<link rel="stylesheet" id="olmo-custom-banner-style-css" href="css/custom_style_banner.css" type="text/css" media="all">
+<style id="olmo-custom-banner-style-inline-css" type="text/css">
+.breadcrumb-content.bgwhite {
+				background-color: #ffffff;
+			}.bg-banner, .minimal_fashion_breadcrumb.breadcrumb_section {
+				background-color: #2f353e;
+				}.section-main-container.section.bgwhite{
+				background-color: #ffffff;
+				}body{ }.container{ }.sidebar{ }.sidebar{ }.footer.section{ }.copyrights{ }body{  }a{  }.navbar-nav > li > a{  }.olmo-dd a,.olmo-mm a{  }h1{  }h2{  }h3{  }h4{  }h5{  }h6{  }.sidebar .widget-title{  }.sidebar p{  }.sidebar a{  }.footer-bottom-part p, .copyrights p{  }.footer-bottom-part .widget-title{  }.footer .footer-bottom-part .footer-contact h5{  }.footer-bottom-part .footer-widget-area ul li a, .copyrights .footer-menu li a{  }.team-desc small, .show > .btn-primary.dropdown-toggle, .show > .btn-primary.dropdown-toggle, .process-box:hover .process-end, .normal-box h4::after, .image-box h4::after,
+                .widget-title:after, .image-box h4::after, .tooltip-inner, .post-publish .fa:hover, .page-link,
+                mark, .bg, kbd, .wp-block-search .wp-block-search__button, .search-form .search-submit, .tagcloud a:hover, .tagwidget li a:hover, .wp-block-tag-cloud a:hover, .tagcloud a:focus, .tagwidget li a:focus,
+                .wp-block-tag-cloud a:focus, .post-password-form input[type="submit"], .blog-tags h5 span:after,
+                .custom-title span:after, .blog-social h5 span:after, .page-links .post-page-numbers.current, .page-links a:hover, .page-links a:focus, .wp-calendar-table td#today, .wp-block-file .wp-block-file__button, .navbar-nav > .menu-item > a:before, .footer-top-part, .footer.footer-style1 .social a:hover, .footer.footer-style1 .social a:focus, .btn-primary, .video-popup, .authorbox .social li a:hover, .authorbox .social li a:focus,.gallery-carousel .owl-prev i, .gallery-carousel .owl-next i, .cat-readmore-con a, .posts-loop:hover .cat-readmore-con .read-more-link, .blog-social a,
+                .blog-social .btn, .footer-widget-area .tagcloud a:hover, .footer-widget-area .tagcloud a:focus,
+                .tag-widget a:hover, .tagcloud a:hover, .tag-widget a:focus, .tagcloud a:focus, .pagination li a:hover,
+                .pagination li a:focus, .pagination li.current a, .sidebar .olmo-categories li a:hover, .sidebar .olmo-categories li a:focus, .bg-skyblue, .btn-skyblue, .scroll .btn-skyblue, .white-color .btn-skyblue,
+                .skyblue-hover:hover, .scroll .skyblue-hover:hover, .white-color .skyblue-hover:hover, .advantages li p i, .object, .skyblue-loading .object, .elementor-element .tnp-widget input[type=submit], .newsletter-section .wp-block-tnp-minimal .tnp-submit, .page-item.active .page-link, .bg-orange-red,
+                .btn-orange-red, .scroll .btn-orange-red, .white-color .btn-orange-red, .orange-red-hover:hover, .scroll .orange-red-hover:hover, .white-color .orange-red-hover:hover, .wsactive .header .scroll .btn-tra-white, .wsactive .header .nl-simple .btn-tra-white, .woocommerce span.onsale, .woocommerce #respond input#submit, .woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce #respond input#submit.alt, .woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce input.button.alt, .woocommerce nav.woocommerce-pagination ul li a:focus, .woocommerce nav.woocommerce-pagination ul li a:hover, .woocommerce nav.woocommerce-pagination ul li span.current, .woocommerce #respond input#submit:hover, .woocommerce a.button:hover, .woocommerce button.button:hover, .woocommerce input.button:hover{ background-color: #0195ff; } .wsmenu > .wsmenu-list > li > .wsmegamenu .link-list li a:hover, a:hover, a:focus, .wp-calendar-table td a, code, .wp-calendar-nav a, .meta-bottom i, .wp-block-quote cite, .wp-block-quote footer, .wp-block-quote__citation, .wp-block-quote cite a, .light-header.transparent-header .navbar-nav > .menu-item.current-menu-item > a, .light-header.transparent-header .navbar-nav > .menu-item:hover > a, .navbar-nav .menu-item.current-menu-item > a, .navbar-nav .menu-item.current_page_parent > a, .navbar-nav .menu-item:hover > a, .navbar ul li .dropdown-menu li:hover > a, .social a:hover, .social a:focus, .footer .social a:hover, .footer .social a:focus, .summary.entry-summary .social a:hover, .summary.entry-summary .social a:focus, .breadcrumb li a:hover, .breadcrumb li a:focus, .breadcrumb li.active, .footer-widget-area ul li a:hover, .footer-widget-area ul li a:focus, .footer .social a:hover,
+                .footer .social a:focus, .more-link:hover, .more-link:focus, .wpcf7 i, .comment-edit-link:hover, .comment-reply-link:hover, .comment-edit-link:focus, .comment-reply-link:focus, .authorbox h4 span, .blog-media.formate-quote i, .blog-meta a:hover, .blog-meta a:focus, .blog-meta .svg-inline--fa, .footer.footer-style1 .blog-list-widget .svg-inline--fa, .blog-list-widget .w-100:hover h5, .blog-list-widget .w-100:focus h5, .widget ul li:after, .sidebar .widget ol li:after, .btn-tra-skyblue, .scroll .btn-tra-skyblue, .white-color .btn-tra-skyblue, .tra-skyblue-hover:hover, .scroll .tra-skyblue-hover:hover, .white-color .tra-skyblue-hover:hover, .skyblue-color, .skyblue-color h2, .skyblue-color h3, .skyblue-color h4, .skyblue-color h5, .skyblue-color h6, .skyblue-color p, .skyblue-color a, .skyblue-color li, .skyblue-color i, .skyblue-color span, .white-color .skyblue-color, .wsmenu > .wsmenu-list > li > .wsmegamenu.w-75 ul.link-list > li > a:hover, .wsmenu > .wsmenu-list > li > .wsmegamenu.halfmenu ul.link-list > li > a:hover, .wsmenu > .wsmenu-list > li.yamm-fw > .wsmegamenu > li a:hover, .wsmenu > .wsmenu-list > li.has-submenu > .wsmegamenu > li a:hover, .wsmenu > .wsmenu-list > li.yamm-fw > .wsmegamenu.link-list > li > a:hover, .wsmenu > .wsmenu-list.nav-skyblue-hover > li > ul.sub-menu > li > a:hover, .wsmenu > .wsmenu-list.nav-skyblue-hover > li > .wsmegamenu.w-75 ul.link-list > li > a:hover, .wsmenu > .wsmenu-list.nav-skyblue-hover > li > .wsmegamenu.halfmenu ul.link-list > li > a:hover, .project-rating a, .team-social-icons li a, p.post-tag i, .post-meta i, .orange-red-color, .orange-red-color h2, .orange-red-color h3, .orange-red-color h4, .orange-red-color h5, .orange-red-color h6, .orange-red-color p, .orange-red-color a, .orange-red-color li, .orange-red-color i, .orange-red-color span, .white-color .orange-red-color{ color: #0195ff; } .wp-block-search .wp-block-search__button, .search-form .search-submit, .page-links .post-page-numbers.current, .page-links a:hover, .page-links a:focus, .wp-calendar-table td#today, .wp-block-quote:not(.is-large):not(.is-style-large), .footer.footer-style1 .social a:hover, .footer.footer-style1 .social a:focus, .footer-widget-area .tagcloud a:hover, .footer-widget-area .tagcloud a:focus, .tag-widget a:hover, .tagcloud a:hover, .tag-widget a:focus, .tagcloud a:focus, .pagination li a:hover, .pagination li a:focus, .pagination li.current a, .btn-skyblue, .scroll .btn-skyblue, .white-color .btn-skyblue, .skyblue-hover:hover, .scroll .skyblue-hover:hover, 
+                    .white-color .skyblue-hover:hover, .elementor-element .tnp-widget input[type=submit], .newsletter-section .wp-block-tnp-minimal .tnp-submit, .page-item.active .page-link, .btn-tra-skyblue, .scroll .btn-tra-skyblue, .white-color .btn-tra-skyblue, .tra-skyblue-hover:hover, .scroll .tra-skyblue-hover:hover, .white-color .tra-skyblue-hover:hover, .btn-orange-red, .scroll .btn-orange-red, .white-color .btn-orange-red, .orange-red-hover:hover, .scroll .orange-red-hover:hover, .white-color .orange-red-hover:hover, .wsactive .wsmenu > .wsmenu-list > li a.btn:hover, .wsactive .wsmenu > .wsmenu-list > li a.btn:focus, .wsactive .header .scroll .btn-tra-white, .wsactive .header .nl-simple .btn-tra-white, .woocommerce nav.woocommerce-pagination ul li a:focus, .woocommerce nav.woocommerce-pagination ul li a:hover, .woocommerce nav.woocommerce-pagination ul li span.current{ border-color: #0195ff; } .tooltip.tooltip-top .tooltip-inner::before, .tooltip.bs-tether-element-attached-bottom .tooltip-inner::before{ border-top-color: #0195ff; } .tooltip.tooltip-bottom .tooltip-inner::before, .tooltip.bs-tether-element-attached-top .tooltip-inner::before{ border-bottom-color: #0195ff; } .wp-block-quote.is-style-large, .wp-block-quote.is-large, .wp-block-quote,
+                    blockquote, .quote p.p-xl{ border-left-color: #0195ff; } 
+</style>
+<link data-minify="1" rel="stylesheet" id="elementor-icons-css" href="css/elementor-icons.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="elementor-frontend-css" href="css/frontend.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="elementor-post-4733-css" href="css/post-4733.css" type="text/css" media="all">
+<link rel="stylesheet" id="elementor-pro-css" href="css/frontend.min_1.css" type="text/css" media="all">
+<link rel="stylesheet" id="widget-heading-css" href="css/widget-heading.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="widget-image-css" href="css/widget-image.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="widget-video-css" href="css/widget-video.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="widget-text-editor-css" href="css/widget-text-editor.min.css" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="swiper-css" href="css/swiper.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="e-swiper-css" href="css/e-swiper.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="widget-image-carousel-css" href="css/widget-image-carousel.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="e-animation-fadeInRight-css" href="css/fadeInRight.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="e-animation-fadeInLeft-css" href="css/fadeInLeft.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="elementor-post-7064-css" href="css/post-7064.css" type="text/css" media="all">
+<link rel="stylesheet" id="google-fonts-1-css" href="https://fonts.googleapis.com/css?family=Roboto%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CRoboto+Slab%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CRubik%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic&display=auto&ver=6.7.4" type="text/css" media="all">
+<link rel="stylesheet" id="elementor-icons-shared-0-css" href="css/fontawesome.min.css" type="text/css" media="all">
+<link data-minify="1" rel="stylesheet" id="elementor-icons-fa-solid-css" href="css/solid.min.css" type="text/css" media="all">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin=""><script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js" defer=""></script>
+<link rel="https://api.w.org/" href="https://iquimica.com.br/wp-json/"><link rel="alternate" title="JSON" type="application/json" href="https://iquimica.com.br/wp-json/wp/v2/pages/7064"><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://iquimica.com.br/xmlrpc.php?rsd">
+<meta name="generator" content="WordPress 6.7.4">
+<link rel="shortlink" href="https://iquimica.com.br/?p=7064">
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://iquimica.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fiquimica.com.br%2Fextensivo-2025%2F">
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://iquimica.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fiquimica.com.br%2Fextensivo-2025%2F&format=xml">
+<!-- HFCM by 99 Robots - Snippet # 1: Pixel Iquimica - 425068946872656 -->
+<!-- Meta Pixel Code -->
+<script type="rocketlazyloadscript">
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '425068946872656');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=425068946872656&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- /end HFCM by 99 Robots -->
+<!-- HFCM by 99 Robots - Snippet # 2: GTM - header -->
+<!-- Google Tag Manager -->
+<script type="rocketlazyloadscript">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TTLSG7PZ');</script>
+<!-- End Google Tag Manager -->
+<!-- /end HFCM by 99 Robots -->
+<!-- HFCM by 99 Robots - Snippet # 3: GTM - body -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TTLSG7PZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- /end HFCM by 99 Robots -->
+<!-- HFCM by 99 Robots - Snippet # 4: google tag -->
+<!-- Google tag (gtag.js) -->
+<script type="rocketlazyloadscript" async="" data-rocket-src="https://www.googletagmanager.com/gtag/js?id=AW-16483991142"></script>
+<script type="rocketlazyloadscript">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-16483991142');
+</script>
+<!-- /end HFCM by 99 Robots -->
+			<!-- DO NOT COPY THIS SNIPPET! Start of Page Analytics Tracking for HubSpot WordPress plugin v11.0.23-->
+			<script type="rocketlazyloadscript" class="hsq-set-content-id" data-content-id="standard-page">
+				var _hsq = _hsq || [];
+				_hsq.push(["setContentType", "standard-page"]);
+			</script>
+			<!-- DO NOT COPY THIS SNIPPET! End of Page Analytics Tracking for HubSpot WordPress plugin -->
+			<script type="rocketlazyloadscript">
+      if(typeof window.typebotWpUser === "undefined"){
+      window.typebotWpUser = {
+          "WP ID":"0",
+          "WP Username":"",
+          "WP Email":"",
+          "WP First name":"",
+          "WP Last name":""
+        }
+      }
+      </script><meta name="generator" content="Elementor 3.26.5; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-auto">
+<!-- Facebook Pixel Code -->
+<script type="rocketlazyloadscript">
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+ 
+ //pixel da conta do bioatp
+ //fbq('init', '1849773758537352');
+ 
+ fbq('init', '1849773758537352');
+ 
+ 
+
+
+fbq('track', 'PageView');
+</script>
+<noscript>
+ <img height="1" width="1" 
+src="https://www.facebook.com/tr?id=1849773758537352&ev=PageView
+&noscript=1"/>
+</noscript>
+<!-- End Facebook Pixel Code -->
+<!-- Google Tag Manager -->
+<script type="rocketlazyloadscript">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TTLSG7PZ');</script>
+<!-- End Google Tag Manager -->
+<style type="text/css">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="images/cropped-iQui%CC%81mica_Positivo-32x32.png" sizes="32x32">
+<link rel="icon" href="images/cropped-iQui%CC%81mica_Positivo-192x192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/cropped-iQui%CC%81mica_Positivo-180x180.png">
+<meta name="msapplication-TileImage" content="https://iquimica.com.br/wp-content/uploads/2021/04/cropped-iQuímica_Positivo-270x270.png">
+<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript>	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"></head>
+<body class="page-template page-template-elementor_canvas page page-id-7064 wide layout-full elementor-default elementor-template-canvas elementor-kit-4733 elementor-page elementor-page-7064">
+	<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TTLSG7PZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+		<div data-elementor-type="wp-page" data-elementor-id="7064" class="elementor elementor-7064">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-d1eb775 elementor-section-content-middle elementor-hidden-mobile elementor-hidden-desktop elementor-hidden-tablet elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="d1eb775" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-5e820e4" data-id="5e820e4" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-6dfdd20 elementor-widget elementor-widget-heading" data-id="6dfdd20" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">NOSSA CONDIÇÃO ESPECIAL<br> ACABA EM:</h2>				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-a9efaeb" data-id="a9efaeb" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-b1667d8 elementor-countdown--label-block elementor-widget elementor-widget-countdown" data-id="b1667d8" data-element_type="widget" data-widget_type="countdown.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-countdown-wrapper" data-date="1749661140">
+			<div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-hours"></span> <span class="elementor-countdown-label">HORAS</span></div><div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-minutes"></span> <span class="elementor-countdown-label">MINUTOS</span></div><div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-seconds"></span> <span class="elementor-countdown-label">SEGUNDOS</span></div>		</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-82f28b4 elementor-section-height-min-height elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-items-middle" data-id="82f28b4" data-element_type="section" data-settings="{" background_background":"gradient"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-f0b01fd" data-id="f0b01fd" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-147f486 elementor-hidden-desktop elementor-widget elementor-widget-image" data-id="147f486" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img fetchpriority="high" decoding="async" width="900" height="268" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20900%20268'%3E%3C/svg%3E" class="attachment-large size-large wp-image-4924" alt="" data-lazy-srcset="https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1024x305.png 1024w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-300x89.png 300w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-768x229.png 768w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1536x458.png 1536w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-2048x611.png 2048w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-200x60-200x60.png 200w" data-lazy-sizes="(max-width: 900px) 100vw, 900px" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1024x305.png"><noscript><img fetchpriority="high" decoding="async" width="900" height="268" src="https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1024x305.png" class="attachment-large size-large wp-image-4924" alt="" srcset="https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1024x305.png 1024w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-300x89.png 300w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-768x229.png 768w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1536x458.png 1536w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-2048x611.png 2048w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-200x60-200x60.png 200w" sizes="(max-width: 900px) 100vw, 900px" /></noscript>															</div>
+				</div>
+				<div class="elementor-element elementor-element-0ec7d9e elementor-widget elementor-widget-olmo-title" data-id="0ec7d9e" data-element_type="widget" data-widget_type="olmo-title.default">
+				<div class="elementor-widget-container">
+					        
+		<div class="heading-content center">
+												<div class="heading-icon"><i class=""></i></div>
+				                					<span class="sub-title section-id rounded-id bg-tra-purple purple-color txt-upcase">
+						Você está prestes a descobrir					</span>
+                                                	<h2 class="h2-md">Como dominar Química no ENEM e Vestibulares</h2>
+                									<p class="p-xl">Estude em casa com 3 Professores Renomados e com uma didática incrível 
++ Diário de estudos individual e personalizado
++ material teórico completo
++ exercícios </p>
+				                   
+		</div>
+    					</div>
+				</div>
+				<div class="elementor-element elementor-element-3a6bb2c6 elementor-align-center botao-matricula elementor-widget elementor-widget-button" data-id="3a6bb2c6" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://checkout.paymentshub.shop/checkout/pro-77805c78-ba49-4d8f-9b36-32c45badd815">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">ENTRAR NA LISTA DE ESPERA</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-017ef3b" data-id="017ef3b" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-d9b5433 elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-image" data-id="d9b5433" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img fetchpriority="high" decoding="async" width="900" height="268" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20900%20268'%3E%3C/svg%3E" class="attachment-large size-large wp-image-4924" alt="" data-lazy-srcset="https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1024x305.png 1024w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-300x89.png 300w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-768x229.png 768w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1536x458.png 1536w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-2048x611.png 2048w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-200x60-200x60.png 200w" data-lazy-sizes="(max-width: 900px) 100vw, 900px" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1024x305.png"><noscript><img fetchpriority="high" decoding="async" width="900" height="268" src="https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1024x305.png" class="attachment-large size-large wp-image-4924" alt="" srcset="https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1024x305.png 1024w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-300x89.png 300w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-768x229.png 768w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-1536x458.png 1536w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-2048x611.png 2048w, https://iquimica.com.br/wp-content/uploads/2020/09/logo_iquimica_wide-200x60-200x60.png 200w" sizes="(max-width: 900px) 100vw, 900px" /></noscript>															</div>
+				</div>
+				<div class="elementor-element elementor-element-cf25502 elementor-widget elementor-widget-image" data-id="cf25502" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img decoding="async" width="806" height="392" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20806%20392'%3E%3C/svg%3E" class="attachment-large size-large wp-image-6566" alt="" data-lazy-srcset="https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean.png 806w, https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean-300x146.png 300w, https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean-768x374.png 768w, https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean-800x389.png 800w" data-lazy-sizes="(max-width: 806px) 100vw, 806px" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean.png"><noscript><img decoding="async" width="806" height="392" src="https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean.png" class="attachment-large size-large wp-image-6566" alt="" srcset="https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean.png 806w, https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean-300x146.png 300w, https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean-768x374.png 768w, https://iquimica.com.br/wp-content/uploads/2024/08/Entrada_clean-800x389.png 800w" sizes="(max-width: 806px) 100vw, 806px" /></noscript>															</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-1f67f8f elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="1f67f8f" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-fbfaaba" data-id="fbfaaba" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-c3e37c4 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="c3e37c4" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-0ede406" data-id="0ede406" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-323122a1 elementor-widget elementor-widget-olmo-title" data-id="323122a1" data-element_type="widget" data-widget_type="olmo-title.default">
+				<div class="elementor-widget-container">
+					        
+		<div class="heading-content center">
+												<div class="heading-icon"><i class=""></i></div>
+				                					<span class="sub-title section-id rounded-id bg-tra-purple purple-color txt-upcase">
+						O iQuímica serve para mim?					</span>
+                                                	<h2 class="h2-md">Descubra em 2min</h2>
+                									<p class="p-xl">Assista ao vídeo e veja como a Gabby gabaritou química na UNIFESP e acertou 14 em 15 no ENEM, mesmo química não sendo sua melhor matéria!</p>
+				                   
+		</div>
+    					</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-3013ebf" data-id="3013ebf" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-24108c3 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="24108c3" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-1809041" data-id="1809041" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-092eee6 elementor-widget elementor-widget-video" data-id="092eee6" data-element_type="widget" data-settings="{" youtube_url":"https:\="" \="" youtu.be\="" tuo3-5sfxto","show_image_overlay":"yes","image_overlay":{"url":"https:\="" iquimica.com.br\="" wp-content\="" uploads\="" 2025\="" 05\="" imagem_gabby_correta.jpg","id":7415,"size":"","alt":"","source":"library"},"video_type":"youtube","controls":"yes"}"="" data-widget_type="video.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-wrapper elementor-open-inline">
+			<div class="elementor-video"></div>				<div data-bg="https://iquimica.com.br/wp-content/uploads/2025/05/imagem_gabby_correta.jpg" class="elementor-custom-embed-image-overlay rocket-lazyload" style="">
+																<div class="elementor-custom-embed-play" role="button" aria-label="Reproduzir vídeo" tabindex="0">
+							<i aria-hidden="true" class="eicon-play"></i>						</div>
+									</div>
+					</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-1dfc0187 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="1dfc0187" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-4737869a" data-id="4737869a" data-element_type="column" id="mais">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-95be0c4 elementor-widget elementor-widget-olmo-title" data-id="95be0c4" data-element_type="widget" data-widget_type="olmo-title.default">
+				<div class="elementor-widget-container">
+					        
+		<div class="heading-content center">
+												<div class="heading-icon"><i class=""></i></div>
+				                					<span class="sub-title section-id rounded-id bg-tra-purple purple-color txt-upcase">
+						Curso online com ensino personalizado					</span>
+                                                	<h2 class="h2-md">Curso de Química Completo</h2>
+                									<p class="p-xl">Curso de química com aulas do básico ao aprofundado para você fazer o Enem, vestibulares de São Paulo ou nas principais universidades do país.</p>
+				                   
+		</div>
+    					</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-1477121d elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="1477121d" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-9d3b933" data-id="9d3b933" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-30a46d17 elementor-widget elementor-widget-olmo-servicesbox" data-id="30a46d17" data-element_type="widget" data-widget_type="olmo-servicesbox.default">
+				<div class="elementor-widget-container">
+					        <div class="services-content">
+				
+			<div class="fbox-2 mb-40">
+				
+				<!-- Icon -->
+				<div class="fbox-ico-center ico-65 shape-ico orange-red-color">
+
+											
+												<span></span>
+					
+									</div>
+
+				<!-- Text -->
+				<div class="fbox-txt-center">
+
+					<!-- Title -->
+											<h5 class="h5-md">Curso Completo</h5>
+											
+					<!-- Text -->
+											<p class="p-lg">Nosso curso é o mais completo e te prepara para todos os vestibulares e principalmente para o ENEM! As aulas são dinâmicas, muito mais didáticas e foram planejadas para te ensinar do zero ao aprofundado.</p>
+										
+				</div>
+							</div>
+        </div>
+        				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-29826df5" data-id="29826df5" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-15baee35 elementor-widget elementor-widget-olmo-servicesbox" data-id="15baee35" data-element_type="widget" data-widget_type="olmo-servicesbox.default">
+				<div class="elementor-widget-container">
+					        <div class="services-content">
+				
+			<div class="fbox-2 mb-40">
+				
+				<!-- Icon -->
+				<div class="fbox-ico-center ico-65 shape-ico orange-red-color">
+
+									</div>
+
+				<!-- Text -->
+				<div class="fbox-txt-center">
+
+					<!-- Title -->
+											<h5 class="h5-md">Diário de Estudos</h5>
+											
+					<!-- Text -->
+											<p class="p-lg">Basta você informar os dias e quantidade de tempo que deseja estudar por dia e iremos criar um planejamento de estudos completo para você, inclusive com exercícios e muito mais.</p>
+										
+				</div>
+							</div>
+        </div>
+        				</div>
+				</div>
+				<div class="elementor-element elementor-element-4ab0ed0 elementor-align-center botao-matricula elementor-widget elementor-widget-button" data-id="4ab0ed0" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://checkout.paymentshub.shop/checkout/pro-77805c78-ba49-4d8f-9b36-32c45badd815">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Quero aprender Química!</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-2d8e58c7" data-id="2d8e58c7" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-13325190 elementor-widget elementor-widget-olmo-servicesbox" data-id="13325190" data-element_type="widget" data-widget_type="olmo-servicesbox.default">
+				<div class="elementor-widget-container">
+					        <div class="services-content">
+				
+			<div class="fbox-2 mb-40">
+				
+				<!-- Icon -->
+				<div class="fbox-ico-center ico-65 shape-ico orange-red-color">
+
+									</div>
+
+				<!-- Text -->
+				<div class="fbox-txt-center">
+
+					<!-- Title -->
+											<h5 class="h5-md">Acompanhamento Individualizado</h5>
+											
+					<!-- Text -->
+											<p class="p-lg">Você terá acesso ao grupo de estudos diretamente com os professores onde poderá tirar dúvidas diretamente com os professores.</p>
+										
+				</div>
+							</div>
+        </div>
+        				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-7dddff3d elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7dddff3d" data-element_type="section" id="diferenciais" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-22b09165" data-id="22b09165" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-783d5845 elementor-widget elementor-widget-olmo-title" data-id="783d5845" data-element_type="widget" data-widget_type="olmo-title.default">
+				<div class="elementor-widget-container">
+					        
+		<div class="heading-content center">
+												<div class="heading-icon"><i class=""></i></div>
+				                                                	<h2 class="h2-md">Diferenciais do Curso</h2>
+                									<p class="p-xl">Veja abaixo tudo que oferecemos para você em nosso curso de química online.</p>
+				                   
+		</div>
+    					</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-52251471 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="52251471" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-46232835" data-id="46232835" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-10a0569c elementor-widget elementor-widget-olmo-listicon" data-id="10a0569c" data-element_type="widget" data-widget_type="olmo-listicon.default">
+				<div class="elementor-widget-container">
+					        <div class="listicon-content">
+			
+			<div class="cbox mb-40">
+
+				<!-- Icon -->
+				<div class="cbox-ico">
+					<div class="orange-red-color ico-65">
+						<span><i class="cs-icon cs-double-click"></i></span>
+											</div>
+				</div>
+
+				<!-- Text -->
+				<div class="cbox-txt">
+											<h5 class="h5-md">Diário de estudos individual e personalizado</h5>
+																<p class="p-lg">O DIÁRIO DE ESTUDOS é a nossa ferramenta de planejamento que cria um cronograma diário personalizado de estudos. Essa ferramenta leva em consideração as suas especificidades e disponibilidade de tempo. Você escolhe quantas horas estudar por semana, se irá estudar em fins-de-semana ou férias e, o melhor, o dia que deseja finalizar todo o conteúdo. Assim, você se torna o PROTAGONISTA do seu processo de aprendizagem.</p>
+									</div>																									
+			</div>
+		</div>
+
+        				</div>
+				</div>
+				<div class="elementor-element elementor-element-2921e23d elementor-widget elementor-widget-olmo-listicon" data-id="2921e23d" data-element_type="widget" data-widget_type="olmo-listicon.default">
+				<div class="elementor-widget-container">
+					        <div class="listicon-content">
+			
+			<div class="cbox mb-40">
+
+				<!-- Icon -->
+				<div class="cbox-ico">
+					<div class="orange-red-color ico-65">
+						<span><i class="cs-icon cs-book-1"></i></span>
+											</div>
+				</div>
+
+				<!-- Text -->
+				<div class="cbox-txt">
+											<h5 class="h5-md">Material completo de todos os módulos + VOCÊ NO ENEM + materiais específicos para as PAULISTAS e UERJ. </h5>
+																<p class="p-lg">O nosso material didático é muito completo e atualizado. Ele é formado pelos seguintes blocos;</p>
+									</div>																									
+			</div>
+		</div>
+
+        				</div>
+				</div>
+				<div class="elementor-element elementor-element-328819e0 elementor-widget elementor-widget-text-editor" data-id="328819e0" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>1- Material Fundamental: é o material para acompanhar o curso. Ele é formado por duas apostilas; uma de teoria e outra de exercícios. A apostila de exercícios apresenta mais de 1100 exercícios, todos com resoluções comentadas e alguns módulos com resoluções em vídeo. <br>2- ESPECÍFICO PARA ENEM : São duas apostilas formadas apenas com questões do ENEM de vários tipos de aplicações divididas por assuntos. Todas as resoluções das questões da apostila VC NO ENEM são em vídeo. <br>3- PAULISTAS: Esse kit é composto por duas apostilas, uma só com questões objetivas e outra com questões dissertativas <br>4- ESPECÍFICO UERJ: Uma apostila formada por questões objetivas e dissertativas dividida por assuntos</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-ae650bd" data-id="ae650bd" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1fce34cc elementor-widget elementor-widget-olmo-listicon" data-id="1fce34cc" data-element_type="widget" data-widget_type="olmo-listicon.default">
+				<div class="elementor-widget-container">
+					        <div class="listicon-content">
+			
+			<div class="cbox mb-40">
+
+				<!-- Icon -->
+				<div class="cbox-ico">
+					<div class="orange-red-color ico-65">
+						<span><i class="cs-icon cs-chat-1"></i></span>
+											</div>
+				</div>
+
+				<!-- Text -->
+				<div class="cbox-txt">
+											<h5 class="h5-md">Acompanhamento Individualizado de estudos</h5>
+																<p class="p-lg">Você poderá estudar no seu ritmo (com o diário de estudos) e ainda participar de monitorias/tira dúvidas via Telegram (grupo informes e grupo plantão)</p>
+									</div>																									
+			</div>
+		</div>
+
+        				</div>
+				</div>
+				<div class="elementor-element elementor-element-66d71af9 elementor-widget elementor-widget-olmo-listicon" data-id="66d71af9" data-element_type="widget" data-widget_type="olmo-listicon.default">
+				<div class="elementor-widget-container">
+					        <div class="listicon-content">
+			
+			<div class="cbox mb-40">
+
+				<!-- Icon -->
+				<div class="cbox-ico">
+					<div class="orange-red-color ico-65">
+						<span><i class="cs-icon cs-list"></i></span>
+											</div>
+				</div>
+
+				<!-- Text -->
+				<div class="cbox-txt">
+											<h5 class="h5-md">Simulados + Muitos Exercícios</h5>
+																<p class="p-lg">Os simulados são todos INÉDITOS com questões elaboradas por profissionais especializados em ITENS do ENEM. 
+O curso disponibiliza três modelos de simulados:
+Modular: são simulados para serem feitos após cada módulo. 
+Acumulativo: são simulados que cobram parcialmente a matéria de acordo com o período do curso. 
+Global: são simulados que cobram todo o conteúdo.</p>
+									</div>																									
+			</div>
+		</div>
+
+        				</div>
+				</div>
+				<div class="elementor-element elementor-element-1810081 elementor-widget elementor-widget-olmo-listicon" data-id="1810081" data-element_type="widget" data-widget_type="olmo-listicon.default">
+				<div class="elementor-widget-container">
+					        <div class="listicon-content">
+			
+			<div class="cbox mb-40">
+
+				<!-- Icon -->
+				<div class="cbox-ico">
+					<div class="orange-red-color ico-65">
+						<span><i class="cs-icon cs-chat-5"></i></span>
+											</div>
+				</div>
+
+				<!-- Text -->
+				<div class="cbox-txt">
+											<h5 class="h5-md">Monitorias e Tira dúvidas</h5>
+																<p class="p-lg">Os nossos plantões são baseados na filosofia DÚVIDA ZERO. Todas as dúvidas do nosso grupo são zeradas todos os dias. Além dos próprios professores, temos uma equipe de monitores treinada para sanar suas dúvidas o mais rápido possível.</p>
+									</div>																									
+			</div>
+		</div>
+
+        				</div>
+				</div>
+				<div class="elementor-element elementor-element-3802208e elementor-widget elementor-widget-olmo-listicon" data-id="3802208e" data-element_type="widget" data-widget_type="olmo-listicon.default">
+				<div class="elementor-widget-container">
+					        <div class="listicon-content">
+			
+			<div class="cbox mb-40">
+
+				<!-- Icon -->
+				<div class="cbox-ico">
+					<div class="orange-red-color ico-65">
+						<span><i class="cs-icon cs-repeat"></i></span>
+											</div>
+				</div>
+
+				<!-- Text -->
+				<div class="cbox-txt">
+											<h5 class="h5-md">SPOILER QUÍMICO </h5>
+																<p class="p-lg">Aulas de Revisão por módulos. São aulas compactas e dinâmicas para você revisar todo o conteúdo. Será liberado no início de outubro para a sua preparação final para as provas</p>
+									</div>																									
+			</div>
+		</div>
+
+        				</div>
+				</div>
+				<div class="elementor-element elementor-element-286a55fc elementor-widget elementor-widget-olmo-listicon" data-id="286a55fc" data-element_type="widget" data-widget_type="olmo-listicon.default">
+				<div class="elementor-widget-container">
+					        <div class="listicon-content">
+			
+			<div class="cbox mb-40">
+
+				<!-- Icon -->
+				<div class="cbox-ico">
+					<div class="orange-red-color ico-65">
+						<span><i class="cs-icon cs-map"></i></span>
+											</div>
+				</div>
+
+				<!-- Text -->
+				<div class="cbox-txt">
+											<h5 class="h5-md">Quiz</h5>
+																<p class="p-lg">O QUIZ é uma lista com perguntas diretas e objetivas sobre os pontos fundamentais de cada capítulo que tem por objetivo a verificação do conteúdo estudado.</p>
+									</div>																									
+			</div>
+		</div>
+
+        				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-4fa3038f elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="4fa3038f" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-68634e29" data-id="68634e29" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-45ace51e elementor-align-center elementor-widget elementor-widget-button" data-id="45ace51e" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://checkout.paymentshub.shop/checkout/pro-77805c78-ba49-4d8f-9b36-32c45badd815">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Quero aprender química</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-1472ec2b elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="1472ec2b" data-element_type="section" id="conteudo" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-7f4cb929" data-id="7f4cb929" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-2b3af016 elementor-widget elementor-widget-olmo-title" data-id="2b3af016" data-element_type="widget" data-widget_type="olmo-title.default">
+				<div class="elementor-widget-container">
+					        
+		<div class="heading-content left">
+												<div class="heading-icon"><i class=""></i></div>
+				                                                	<h2 class="h2-md">Conteúdo do Curso</h2>
+                				                   
+		</div>
+    					</div>
+				</div>
+				<div class="elementor-element elementor-element-64caa262 elementor-widget elementor-widget-text-editor" data-id="64caa262" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<ol><li>Propriedade dos materiais e estudo do átomo</li><li>Tabela periódica, ligações químicas e interações intermoleculares</li><li>Introdução à Química Orgânica e Hidrocarbonetos</li><li>Funções orgânicas, acidez e basicidade e isomeria</li><li>Reações orgânicas, polímeros e biomoléculas</li><li>Funções inorgânicas, gases e cálculos estequiométricos</li><li>Soluções e propriedades coligativas</li><li>Termoquímica e cinética química</li><li>Equilíbrios</li><li>Eletroquímica e reações nucleares</li><li>Química ambiental</li></ol>								</div>
+				</div>
+				<div class="elementor-element elementor-element-4895affa elementor-widget elementor-widget-olmo-divider" data-id="4895affa" data-element_type="widget" data-widget_type="olmo-divider.default">
+				<div class="elementor-widget-container">
+					        <hr class="divider">
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-7818670f elementor-widget elementor-widget-text-editor" data-id="7818670f" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Você poderá customizar o conteúdo que deseja estudar e criar um planejamento de estudos de acordo com os dias e horários da semana em que deseja estudar.</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-755654f7" data-id="755654f7" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-779d1c6c elementor-widget elementor-widget-image" data-id="779d1c6c" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img decoding="async" width="450" height="644" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20450%20644'%3E%3C/svg%3E" class="attachment-large size-large wp-image-5618" alt="" data-lazy-srcset="https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica.png 450w, https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica-210x300.png 210w" data-lazy-sizes="(max-width: 450px) 100vw, 450px" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica.png"><noscript><img decoding="async" width="450" height="644" src="https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica.png" class="attachment-large size-large wp-image-5618" alt="" srcset="https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica.png 450w, https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica-210x300.png 210w" sizes="(max-width: 450px) 100vw, 450px" /></noscript>															</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<div class="elementor-element elementor-element-2e433599 elementor-align-center elementor-widget elementor-widget-button" data-id="2e433599" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://checkout.paymentshub.shop/checkout/pro-77805c78-ba49-4d8f-9b36-32c45badd815">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Quero me matricular!</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-a8c7ce9 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="a8c7ce9" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-a702353" data-id="a702353" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-82e2b9c elementor-arrows-position-inside elementor-pagination-position-outside elementor-widget elementor-widget-image-carousel" data-id="82e2b9c" data-element_type="widget" data-settings="{" slides_to_show":"4","slides_to_scroll":"1","navigation":"both","autoplay":"yes","pause_on_hover":"yes","pause_on_interaction":"yes","autoplay_speed":5000,"infinite":"yes","speed":500,"image_spacing_custom":{"unit":"px","size":20,"sizes":[]},"image_spacing_custom_tablet":{"unit":"px","size":"","sizes":[]},"image_spacing_custom_mobile":{"unit":"px","size":"","sizes":[]}}"="" data-widget_type="image-carousel.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-image-carousel-wrapper swiper" role="region" aria-roledescription="carousel" aria-label="Carrossel de imagens" dir="ltr">
+			<div class="elementor-image-carousel swiper-wrapper" aria-live="off">
+								<div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="1 de 11"><figure class="swiper-slide-inner"><img width="700" height="695" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20695'%3E%3C/svg%3E" alt="aprovada_b_01" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_01.jpg"><noscript><img width="700" height="695" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_01.jpg" alt="aprovada_b_01" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="2 de 11"><figure class="swiper-slide-inner"><img width="1170" height="1162" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201170%201162'%3E%3C/svg%3E" alt="aprovada_b_02" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_02.jpg"><noscript><img width="1170" height="1162" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_02.jpg" alt="aprovada_b_02" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="3 de 11"><figure class="swiper-slide-inner"><img width="700" height="695" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20695'%3E%3C/svg%3E" alt="aprovada_b_08" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_08.jpg"><noscript><img width="700" height="695" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_08.jpg" alt="aprovada_b_08" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="4 de 11"><figure class="swiper-slide-inner"><img width="700" height="695" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20695'%3E%3C/svg%3E" alt="aprovada_b_03" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_03.jpg"><noscript><img width="700" height="695" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_03.jpg" alt="aprovada_b_03" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="5 de 11"><figure class="swiper-slide-inner"><img width="700" height="695" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20695'%3E%3C/svg%3E" alt="aprovada_b_04" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_04.jpg"><noscript><img width="700" height="695" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_04.jpg" alt="aprovada_b_04" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="6 de 11"><figure class="swiper-slide-inner"><img width="700" height="695" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20695'%3E%3C/svg%3E" alt="aprovada_b_10" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_10.jpg"><noscript><img width="700" height="695" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_10.jpg" alt="aprovada_b_10" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="7 de 11"><figure class="swiper-slide-inner"><img width="700" height="695" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20695'%3E%3C/svg%3E" alt="aprovada_b_09" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_09.jpg"><noscript><img width="700" height="695" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_09.jpg" alt="aprovada_b_09" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="8 de 11"><figure class="swiper-slide-inner"><img width="700" height="695" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20695'%3E%3C/svg%3E" alt="aprovada_b_07" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_07.jpg"><noscript><img width="700" height="695" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_07.jpg" alt="aprovada_b_07" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="9 de 11"><figure class="swiper-slide-inner"><img width="700" height="695" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20695'%3E%3C/svg%3E" alt="aprovada_b_06" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_06.jpg"><noscript><img width="700" height="695" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_06.jpg" alt="aprovada_b_06" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="10 de 11"><figure class="swiper-slide-inner"><img width="700" height="695" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20695'%3E%3C/svg%3E" alt="aprovada_b_05" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_05.jpg"><noscript><img width="700" height="695" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_05.jpg" alt="aprovada_b_05" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="11 de 11"><figure class="swiper-slide-inner"><img width="1170" height="1162" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201170%201162'%3E%3C/svg%3E" alt="aprovada_b_11" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_11-1.jpg"><noscript><img width="1170" height="1162" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_b_11-1.jpg" alt="aprovada_b_11" /></noscript></figure></div>			</div>
+												<div class="elementor-swiper-button elementor-swiper-button-prev" role="button" tabindex="0">
+						<i aria-hidden="true" class="eicon-chevron-left"></i>					</div>
+					<div class="elementor-swiper-button elementor-swiper-button-next" role="button" tabindex="0">
+						<i aria-hidden="true" class="eicon-chevron-right"></i>					</div>
+				
+									<div class="swiper-pagination"></div>
+									</div>
+						</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-21469bf elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="21469bf" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-a5c7b66" data-id="a5c7b66" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-68d237d elementor-widget elementor-widget-text-editor" data-id="68d237d" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Esqueça os planners tradicionais. O Diário de Estudos do iQuímica é muito mais do que uma simples agenda: é a ferramenta definitiva para organizar sua rotina de estudos de forma completa, personalizada e dinâmica. Ele distribui suas tarefas por dia, hora e conteúdo, ajusta a recorrência dos assuntos e garante que cada minuto do seu tempo seja aproveitado ao máximo. Individual e inteligente, ele transforma seu estudo em um verdadeiro plano de ação para alcançar as maiores notas. Está pronto para elevar sua preparação a outro nível?</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-c0eab01 elementor-align-center elementor-widget elementor-widget-button" data-id="c0eab01" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://checkout.paymentshub.shop/checkout/pro-77805c78-ba49-4d8f-9b36-32c45badd815">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Quero saber mais</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-31ed713" data-id="31ed713" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-3bd74b9 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-image" data-id="3bd74b9" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img decoding="async" width="450" height="644" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20450%20644'%3E%3C/svg%3E" class="attachment-large size-large wp-image-5618" alt="" data-lazy-srcset="https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica.png 450w, https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica-210x300.png 210w" data-lazy-sizes="(max-width: 450px) 100vw, 450px" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica.png"><noscript><img decoding="async" width="450" height="644" src="https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica.png" class="attachment-large size-large wp-image-5618" alt="" srcset="https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica.png 450w, https://iquimica.com.br/wp-content/uploads/2022/05/diario_iquimica-210x300.png 210w" sizes="(max-width: 450px) 100vw, 450px" /></noscript>															</div>
+				</div>
+				<div class="elementor-element elementor-element-a2fcab5 elementor-widget elementor-widget-html" data-id="a2fcab5" data-element_type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DCsJGPmxFdZ/?utm_source=ig_embed&utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DCsJGPmxFdZ/?utm_source=ig_embed&utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver essa foto no Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DCsJGPmxFdZ/?utm_source=ig_embed&utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Uma publicação compartilhada por Química | Enem e Vestibulares de Medicina (@cursoiquimica)</a></p></div></blockquote>
+<script type="rocketlazyloadscript" async="" data-rocket-src="//www.instagram.com/embed.js"></script>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-3ebb35e5 elementor-section-stretched elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="3ebb35e5" data-element_type="section" data-settings="{" stretch_section":"section-stretched"}"="">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-3c81b3fd" data-id="3c81b3fd" data-element_type="column" data-settings="{" background_background":"classic"}"="">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-2319b6cd elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2319b6cd" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-3273b0ed" data-id="3273b0ed" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-51ac96de elementor-widget elementor-widget-heading" data-id="51ac96de" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">MATRÍCULAS ENCERRADAS</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-ab1f5d0 elementor-widget elementor-widget-text-editor" data-id="ab1f5d0" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>✅ Curso teórico completo<br>✅ Diário de estudos individual e personalizado (planner)<br>✅ Material para as Paulistas<br>✅ Acompanhamento Individualizado de estudos<br>✅ Aulas de revisão por módulo<br>✅ Material teórico de todos os  módulos<br>✅ Muitos Exercícios<br>✅ Simulados<br>✅ Monitorias/Tira dúvidas via Telegram (grupo informes e grupo plantão)<br>✅ Você no Enem  Atualizado 2025<br>✅ Química zero: curso para iniciar os estudos</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-3e3cc64 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-heading" data-id="3e3cc64" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Bônus</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-9aef516 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-text-editor" data-id="9aef516" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>✅ Curso Gabaritando (em novembro).<br>✅ Curso Spoiller Químico (em outubro)<br>✅ Treinamento de Questões Abertas<br>✅ Curso de revisão nos dias 05,06 e 07 de agosto.</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-7a6c387 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-text-editor" data-id="7a6c387" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>✅ Material teórico de todos os  módulos<br>✅ Semana de revisão CMMG<br>✅ Oficina de cálculos estequiométrico e soluções<br>✅ TQA-Treinamento de questões abertas<br>✅ Tirando a limpo  encontro mensal ao vivo</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-56a24d4c" data-id="56a24d4c" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-2e182aa0 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-text-editor" data-id="2e182aa0" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Começa em:</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-4335386e elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-html" data-id="4335386e" data-element_type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" style="display:inline-block!important;" border="0" alt="countdownmail.com" data-lazy-src="http://i.countdownmail.com/11a6kk.gif"><noscript><img decoding="async" src="http://i.countdownmail.com/11a6kk.gif" style="display:inline-block!important;" border="0" alt="countdownmail.com"/></noscript>				</div>
+				</div>
+				<div class="elementor-element elementor-element-76dcae4 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-heading" data-id="76dcae4" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">ESSA OFERTA TERMINA EM:</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-c1fa241 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-countdown--label-block elementor-widget elementor-widget-countdown" data-id="c1fa241" data-element_type="widget" data-widget_type="countdown.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-countdown-wrapper" data-date="1749661200">
+			<div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-days"></span> <span class="elementor-countdown-label">DIAS</span></div><div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-hours"></span> <span class="elementor-countdown-label">HORAS</span></div><div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-minutes"></span> <span class="elementor-countdown-label">MINUTOS</span></div><div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-seconds"></span> <span class="elementor-countdown-label">SEGUNDOS</span></div>		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-760a7e8 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-heading" data-id="760a7e8" data-element_type="widget" id="matricular" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">PREENCHA SEUS DADOS ABAIXO PARA CONTINUAR:</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-d5ec202 elementor-widget elementor-widget-heading" data-id="d5ec202" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">ENTRE NA LISTA DE ESPERA</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-473be8a elementor-widget elementor-widget-text-editor" data-id="473be8a" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Cadastre-se abaixo para entrar na lista de espera e receber condições especiais antes de todo mundo.</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-e19f48a elementor-widget__width-initial btn-gradiente elementor-button-align-stretch elementor-widget elementor-widget-form" data-id="e19f48a" data-element_type="widget" id="matricul" data-settings="{" step_next_label":"pr\u00f3ximo","step_previous_label":"anterior","button_width":"100","step_type":"number_text","step_icon_shape":"circle"}"="" data-widget_type="form.default">
+				<div class="elementor-widget-container">
+							<form class="elementor-form" method="post" name="VD-INT-2025">
+			<input type="hidden" name="post_id" value="7064">
+			<input type="hidden" name="form_id" value="e19f48a">
+			<input type="hidden" name="referer_title" value="Intensivo 2025 - iQuímica - A Química Direto até Você">
+
+							<input type="hidden" name="queried_id" value="7064">
+			
+			<div class="elementor-form-fields-wrapper elementor-labels-">
+								<div class="elementor-field-type-text elementor-field-group elementor-column elementor-field-group-name elementor-col-100">
+												<label for="form-field-name" class="elementor-field-label elementor-screen-only">
+								name							</label>
+														<input size="1" type="text" name="form_fields[name]" id="form-field-name" class="elementor-field elementor-size-sm  elementor-field-textual" placeholder="Nome">
+											</div>
+								<div class="elementor-field-type-email elementor-field-group elementor-column elementor-field-group-email elementor-col-100 elementor-field-required">
+												<label for="form-field-email" class="elementor-field-label elementor-screen-only">
+								email							</label>
+														<input size="1" type="email" name="form_fields[email]" id="form-field-email" class="elementor-field elementor-size-sm  elementor-field-textual" placeholder="E-mail" required="required" aria-required="true">
+											</div>
+								<div class="elementor-field-type-text elementor-field-group elementor-column elementor-field-group-phoneoriginal elementor-col-100 elementor-field-required">
+												<label for="form-field-phoneoriginal" class="elementor-field-label elementor-screen-only">
+								phoneoriginal							</label>
+														<input size="1" type="text" name="form_fields[phoneoriginal]" id="form-field-phoneoriginal" class="elementor-field elementor-size-sm  elementor-field-textual" placeholder="Telefone/whatsapp" required="required" aria-required="true">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-contexto elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[contexto]" id="form-field-contexto" class="elementor-field elementor-size-sm  elementor-field-textual">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-objetivo elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[objetivo]" id="form-field-objetivo" class="elementor-field elementor-size-sm  elementor-field-textual">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-utm_source elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[utm_source]" id="form-field-utm_source" class="elementor-field elementor-size-sm  elementor-field-textual">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-utm_medium elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[utm_medium]" id="form-field-utm_medium" class="elementor-field elementor-size-sm  elementor-field-textual">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-utm_campaign elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[utm_campaign]" id="form-field-utm_campaign" class="elementor-field elementor-size-sm  elementor-field-textual">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-utm_term elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[utm_term]" id="form-field-utm_term" class="elementor-field elementor-size-sm  elementor-field-textual">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-utm_content elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[utm_content]" id="form-field-utm_content" class="elementor-field elementor-size-sm  elementor-field-textual">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-phone elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[phone]" id="form-field-phone" class="elementor-field elementor-size-sm  elementor-field-textual">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-deal_create elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[deal_create]" id="form-field-deal_create" class="elementor-field elementor-size-sm  elementor-field-textual" value="true_not">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-origem elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[origem]" id="form-field-origem" class="elementor-field elementor-size-sm  elementor-field-textual" value="Intensivo 2025">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-origem_postid elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[origem_postid]" id="form-field-origem_postid" class="elementor-field elementor-size-sm  elementor-field-textual" value="7064">
+											</div>
+								<div class="elementor-field-type-hidden elementor-field-group elementor-column elementor-field-group-ac_tag elementor-col-100">
+													<input size="1" type="hidden" name="form_fields[ac_tag]" id="form-field-ac_tag" class="elementor-field elementor-size-sm  elementor-field-textual" value="vd_intensivo_20225">
+											</div>
+								<div class="elementor-field-group elementor-column elementor-field-type-submit elementor-col-100 e-form__buttons">
+					<div class="elementor-field-group elementor-column elementor-field-type-submit elementor-col-100 e-form__buttons">
+    <a href="https://checkout.paymentshub.shop/checkout/pro-77805c78-ba49-4d8f-9b36-32c45badd815" class="elementor-button elementor-size-lg">
+        <span>
+            <span class="elementor-button-icon"></span>
+            <span class="elementor-button-text">MATRICULAR AGORA!</span>
+        </span>
+    </a>
+</div>
+
+				</div>
+			</div>
+		</form>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-45c3fb3 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-text-editor" data-id="45c3fb3" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p> Acesso ao curso + atualizações até 31/01/2026<br> Diário de estudos personalizado<br> Teoria completa em PDF<br> Muitos exercícios Individualizado de estudos<br> Monitorias e tira dúvidas</p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-79afe34 elementor-section-stretched elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="79afe34" data-element_type="section" data-settings="{" stretch_section":"section-stretched"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-2b24632" data-id="2b24632" data-element_type="column" data-settings="{" background_background":"classic"}"="">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-87a9c7a elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="87a9c7a" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-3db4d9f" data-id="3db4d9f" data-element_type="column" id="matricular">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-bf973cb elementor-widget elementor-widget-heading" data-id="bf973cb" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">AS MATRÍCULAS SERÃO LIBERADAS EM:</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-183b13c elementor-countdown--label-block elementor-widget elementor-widget-countdown" data-id="183b13c" data-element_type="widget" data-widget_type="countdown.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-countdown-wrapper" data-date="1749488340">
+			<div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-hours"></span> <span class="elementor-countdown-label">HORAS</span></div><div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-minutes"></span> <span class="elementor-countdown-label">MINUTOS</span></div><div class="elementor-countdown-item"><span class="elementor-countdown-digits elementor-countdown-seconds"></span> <span class="elementor-countdown-label">SEGUNDOS</span></div>		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-21374cf elementor-widget elementor-widget-heading" data-id="21374cf" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Teremos uma condição única e com vários bônus.</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-85ba380 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-text-editor" data-id="85ba380" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Começa em:</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-dc8e33c elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-html" data-id="dc8e33c" data-element_type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" style="display:inline-block!important;" border="0" alt="countdownmail.com" data-lazy-src="http://i.countdownmail.com/11a6kk.gif"><noscript><img decoding="async" src="http://i.countdownmail.com/11a6kk.gif" style="display:inline-block!important;" border="0" alt="countdownmail.com"/></noscript>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-7486799c elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7486799c" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-54d173d8" data-id="54d173d8" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-6ad4147 elementor-widget elementor-widget-olmo-title" data-id="6ad4147" data-element_type="widget" data-widget_type="olmo-title.default">
+				<div class="elementor-widget-container">
+					        
+		<div class="heading-content center">
+												<div class="heading-icon"><i class=""></i></div>
+				                					<span class="sub-title section-id rounded-id bg-tra-purple purple-color txt-upcase">
+						Estude com que tem experiência					</span>
+                                                	<h2 class="h2-md">Os professores do iQuímica</h2>
+                				                   
+		</div>
+    					</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-765f868a elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="765f868a" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-7f3ebcdf" data-id="7f3ebcdf" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-31ec363e elementor-invisible elementor-widget elementor-widget-image" data-id="31ec363e" data-element_type="widget" data-settings="{" _animation":"fadeinright"}"="" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img decoding="async" width="850" height="505" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20850%20505'%3E%3C/svg%3E" class="attachment-large size-large wp-image-5516" alt="" data-lazy-srcset="https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1.png 850w, https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1-300x178.png 300w, https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1-768x456.png 768w, https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1-800x475.png 800w" data-lazy-sizes="(max-width: 850px) 100vw, 850px" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1.png"><noscript><img loading="lazy" decoding="async" width="850" height="505" src="https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1.png" class="attachment-large size-large wp-image-5516" alt="" srcset="https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1.png 850w, https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1-300x178.png 300w, https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1-768x456.png 768w, https://iquimica.com.br/wp-content/uploads/2022/04/EntradaV2-1-800x475.png 800w" sizes="(max-width: 850px) 100vw, 850px" /></noscript>															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-2712a2b0 elementor-invisible" data-id="2712a2b0" data-element_type="column" data-settings="{" animation":"fadeinleft"}"="">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-7b03933c elementor-widget elementor-widget-text-editor" data-id="7b03933c" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Estude com uma equipe de professores que atua nos mais conceituados colégios/cursinhos do Brasil.</p><p>Tatty, Gui e Mary são professores renomados com muitos anos de experiência no ensino e suporte a alunos que fazem preparação para cursos de grande concorrência como medicina e universidades públicas.</p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-1ad8aa66 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="1ad8aa66" data-element_type="section" id="depoimentos">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-7dae5bf0" data-id="7dae5bf0" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-52837f0 elementor-widget elementor-widget-olmo-title" data-id="52837f0" data-element_type="widget" data-widget_type="olmo-title.default">
+				<div class="elementor-widget-container">
+					        
+		<div class="heading-content center">
+												<div class="heading-icon"><i class=""></i></div>
+				                                                	<h2 class="h2-md">Resultados e Depoimentos</h2>
+                									<p class="p-xl">Nossos alunos alcançam resultados incríveis, gabaritando Química no ENEM e em vestibulares muito concorridos, como FUVEST, UNESP e outros. Se você busca notas altas para conquistar uma vaga em cursos como Medicina, este é o curso perfeito para você!</p>
+				                   
+		</div>
+    					</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-7f12376 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7f12376" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-15391e0" data-id="15391e0" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-5c115c6 elementor-arrows-position-inside elementor-pagination-position-outside elementor-widget elementor-widget-image-carousel" data-id="5c115c6" data-element_type="widget" data-settings="{" slides_to_show":"4","slides_to_scroll":"1","navigation":"both","autoplay":"yes","pause_on_hover":"yes","pause_on_interaction":"yes","autoplay_speed":5000,"infinite":"yes","speed":500,"image_spacing_custom":{"unit":"px","size":20,"sizes":[]},"image_spacing_custom_tablet":{"unit":"px","size":"","sizes":[]},"image_spacing_custom_mobile":{"unit":"px","size":"","sizes":[]}}"="" data-widget_type="image-carousel.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-image-carousel-wrapper swiper" role="region" aria-roledescription="carousel" aria-label="Carrossel de imagens" dir="ltr">
+			<div class="elementor-image-carousel swiper-wrapper" aria-live="off">
+								<div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="1 de 4"><figure class="swiper-slide-inner"><img width="700" height="868" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20868'%3E%3C/svg%3E" alt="aprovada_02" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_02.jpg"><noscript><img width="700" height="868" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_02.jpg" alt="aprovada_02" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="2 de 4"><figure class="swiper-slide-inner"><img width="700" height="868" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20868'%3E%3C/svg%3E" alt="aprovada_01" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_01.jpg"><noscript><img width="700" height="868" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_01.jpg" alt="aprovada_01" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="3 de 4"><figure class="swiper-slide-inner"><img width="700" height="868" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20868'%3E%3C/svg%3E" alt="aprovada_04" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_04-1.jpg"><noscript><img width="700" height="868" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_04-1.jpg" alt="aprovada_04" /></noscript></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="4 de 4"><figure class="swiper-slide-inner"><img width="700" height="868" decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20700%20868'%3E%3C/svg%3E" alt="aprovada_03" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_03-1.jpg"><noscript><img width="700" height="868" decoding="async" class="swiper-slide-image" src="https://iquimica.com.br/wp-content/uploads/2024/11/aprovada_03-1.jpg" alt="aprovada_03" /></noscript></figure></div>			</div>
+												<div class="elementor-swiper-button elementor-swiper-button-prev" role="button" tabindex="0">
+						<i aria-hidden="true" class="eicon-chevron-left"></i>					</div>
+					<div class="elementor-swiper-button elementor-swiper-button-next" role="button" tabindex="0">
+						<i aria-hidden="true" class="eicon-chevron-right"></i>					</div>
+				
+									<div class="swiper-pagination"></div>
+									</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-85b3179 elementor-skin-carousel elementor-arrows-yes elementor-pagination-type-bullets elementor-pagination-position-outside elementor-widget elementor-widget-media-carousel" data-id="85b3179" data-element_type="widget" data-settings="{" skin":"carousel","effect":"slide","show_arrows":"yes","pagination":"bullets","speed":500,"autoplay":"yes","autoplay_speed":5000,"loop":"yes","pause_on_hover":"yes","pause_on_interaction":"yes","space_between":{"unit":"px","size":10,"sizes":[]},"space_between_tablet":{"unit":"px","size":10,"sizes":[]},"space_between_mobile":{"unit":"px","size":10,"sizes":[]}}"="" data-widget_type="media-carousel.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-swiper">
+			<div class="elementor-main-swiper swiper">
+				<div class="swiper-wrapper">
+											<div class="swiper-slide">
+							<a href="https://iquimica.com.br/wp-content/uploads/sites/3/2022/04/depoimento_fabricio_medicina_iquimica.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="85b3179" data-elementor-lightbox-title="depoimento_fabricio_medicina_iquimica" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6NTU0MiwidXJsIjoiaHR0cHM6XC9cL2lxdWltaWNhLmNvbS5iclwvd3AtY29udGVudFwvdXBsb2Fkc1wvMjAyMlwvMDRcL2RlcG9pbWVudG9fZmFicmljaW9fbWVkaWNpbmFfaXF1aW1pY2EuanBnIiwic2xpZGVzaG93IjoiODViMzE3OSJ9" data-elementor-lightbox-video="https://player.vimeo.com/video/447984202?autoplay=1&rel=0&controls=0#t=">		<div data-bg="https://iquimica.com.br/wp-content/uploads/2022/04/depoimento_fabricio_medicina_iquimica.jpg" class="elementor-carousel-image rocket-lazyload" style="">
+
+			
+							<div class="elementor-custom-embed-play">
+					<i aria-hidden="true" class="eicon-play"></i>					<span class="elementor-screen-only">Play</span>
+				</div>
+					</div>
+		</a>						</div>
+											<div class="swiper-slide">
+							<a href="https://iquimica.com.br/wp-content/uploads/sites/3/2022/04/iquimica-ana-luiza.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="85b3179" data-elementor-lightbox-title="iquimica-ana-luiza" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6NTU0NiwidXJsIjoiaHR0cHM6XC9cL2lxdWltaWNhLmNvbS5iclwvd3AtY29udGVudFwvdXBsb2Fkc1wvMjAyMlwvMDRcL2lxdWltaWNhLWFuYS1sdWl6YS5qcGciLCJzbGlkZXNob3ciOiI4NWIzMTc5In0%3D" data-elementor-lightbox-video="https://player.vimeo.com/video/448167646?autoplay=1&rel=0&controls=0#t=">		<div data-bg="https://iquimica.com.br/wp-content/uploads/2022/04/iquimica-ana-luiza.jpg" class="elementor-carousel-image rocket-lazyload" style="">
+
+			
+							<div class="elementor-custom-embed-play">
+					<i aria-hidden="true" class="eicon-play"></i>					<span class="elementor-screen-only">Play</span>
+				</div>
+					</div>
+		</a>						</div>
+											<div class="swiper-slide">
+							<a href="https://iquimica.com.br/wp-content/uploads/sites/3/2022/04/iquimica-lais.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="85b3179" data-elementor-lightbox-title="iquimica-lais" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6NTU1MywidXJsIjoiaHR0cHM6XC9cL2lxdWltaWNhLmNvbS5iclwvd3AtY29udGVudFwvdXBsb2Fkc1wvMjAyMlwvMDRcL2lxdWltaWNhLWxhaXMuanBnIiwic2xpZGVzaG93IjoiODViMzE3OSJ9" data-elementor-lightbox-video="https://player.vimeo.com/video/448167773?autoplay=1&rel=0&controls=0#t=">		<div data-bg="https://iquimica.com.br/wp-content/uploads/2022/04/iquimica-lais.jpg" class="elementor-carousel-image rocket-lazyload" style="">
+
+			
+							<div class="elementor-custom-embed-play">
+					<i aria-hidden="true" class="eicon-play"></i>					<span class="elementor-screen-only">Play</span>
+				</div>
+					</div>
+		</a>						</div>
+											<div class="swiper-slide">
+							<a href="https://iquimica.com.br/wp-content/uploads/sites/3/2022/04/iquimica-luana.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="85b3179" data-elementor-lightbox-title="iquimica-luana" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6NTU2MiwidXJsIjoiaHR0cHM6XC9cL2lxdWltaWNhLmNvbS5iclwvd3AtY29udGVudFwvdXBsb2Fkc1wvMjAyMlwvMDRcL2lxdWltaWNhLWx1YW5hLmpwZyIsInNsaWRlc2hvdyI6Ijg1YjMxNzkifQ%3D%3D" data-elementor-lightbox-video="https://player.vimeo.com/video/448073558?autoplay=1&rel=0&controls=0#t=">		<div data-bg="https://iquimica.com.br/wp-content/uploads/2022/04/iquimica-luana.jpg" class="elementor-carousel-image rocket-lazyload" style="">
+
+			
+							<div class="elementor-custom-embed-play">
+					<i aria-hidden="true" class="eicon-play"></i>					<span class="elementor-screen-only">Play</span>
+				</div>
+					</div>
+		</a>						</div>
+											<div class="swiper-slide">
+							<a href="https://iquimica.com.br/wp-content/uploads/sites/3/2022/04/iquimica-carol-1.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="85b3179" data-elementor-lightbox-title="iquimica-carol" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6NTU2NywidXJsIjoiaHR0cHM6XC9cL2lxdWltaWNhLmNvbS5iclwvd3AtY29udGVudFwvdXBsb2Fkc1wvMjAyMlwvMDRcL2lxdWltaWNhLWNhcm9sLTEuanBnIiwic2xpZGVzaG93IjoiODViMzE3OSJ9" data-elementor-lightbox-video="https://player.vimeo.com/video/447984394?autoplay=1&rel=0&controls=0#t=">		<div data-bg="https://iquimica.com.br/wp-content/uploads/2022/04/iquimica-carol-1.jpg" class="elementor-carousel-image rocket-lazyload" style="">
+
+			
+							<div class="elementor-custom-embed-play">
+					<i aria-hidden="true" class="eicon-play"></i>					<span class="elementor-screen-only">Play</span>
+				</div>
+					</div>
+		</a>						</div>
+									</div>
+															<div class="swiper-pagination"></div>
+																<div class="elementor-swiper-button elementor-swiper-button-prev">
+							<i aria-hidden="true" class="eicon-chevron-left"></i>							<span class="elementor-screen-only">Previous</span>
+						</div>
+						<div class="elementor-swiper-button elementor-swiper-button-next">
+							<i aria-hidden="true" class="eicon-chevron-right"></i>							<span class="elementor-screen-only">Next</span>
+						</div>
+												</div>
+		</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-57adc16 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="57adc16" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-6450b1df" data-id="6450b1df" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-692ae0c4 elementor-widget elementor-widget-olmo-title" data-id="692ae0c4" data-element_type="widget" data-widget_type="olmo-title.default">
+				<div class="elementor-widget-container">
+					        
+		<div class="heading-content center">
+												<div class="heading-icon"><i class=""></i></div>
+				                                                	<h2 class="h2-md">Conheça...</h2>
+                									<p class="p-xl">A didática, dinâmica e qualidade dos nossos materiais do nosso curso. 
+</p>
+				                   
+		</div>
+    					</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-2e4707fc elementor-reverse-tablet elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2e4707fc" data-element_type="section" data-settings="{" background_background":"gradient"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-348bf077" data-id="348bf077" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1e253e89 e-tabs-view-vertical elementor-layout-right elementor-widget elementor-widget-video-playlist" data-id="1e253e89" data-element_type="widget" data-settings="{" playlist_title":"aulas="" de="" demonstra\u00e7\u00e3o","tabs":[{"_id":"b356aa9","youtube_url":"https:\="" \="" www.youtube.com\="" watch?v="Djym28n1tIA","vimeo_url":null,"title":"Aula" revis\u00e3o","duration":"42:11","thumbnail":{"url":"http:\="" img.youtube.com\="" vi\="" djym28n1tia\="" maxresdefault.jpg","id":"","size":""},"type":"youtube","is_external_url":null,"hosted_url":null,"external_url":null,"inner_tab_is_content_visible":"","inner_tab_content_1":null,"inner_tab_content_2":null},{"title":"aula="" hidrocarbonetos="" gui="" oliveira","youtube_url":"https:\="" gases","duration":"19:31","thumbnail":{"url":"http:\="" vzkdlx6wfcq\="" maxresdefault.jpg","id":"","size":""},"type":"youtube","is_external_url":null,"hosted_url":null,"external_url":null,"inner_tab_is_content_visible":"","inner_tab_content_1":null,"inner_tab_content_2":null},{"_id":"fce5126","youtube_url":"https:\="" youtu.be\="" llh4_gtvb9k","vimeo_url":null,"title":"resolu\u00e7\u00e3o="" quest\u00e3o="" em="" v\u00eddeo="" i","duration":"4:32","thumbnail":{"url":"http:\="" llh4_gtvb9k\="" maxresdefault.jpg","id":"","size":""},"type":"youtube","is_external_url":null,"hosted_url":null,"external_url":null,"inner_tab_is_content_visible":"","inner_tab_content_1":null,"inner_tab_content_2":null},{"title":"aulas="" liga\u00e7\u00f5es="" \u2013="" introdu\u00e7\u00e3o="" i","youtube_url":"https:\="" -="" fun\u00e7\u00f5es="" inorg\u00e2nicas="" iqu\u00edmica","youtube_url":"https:\="" exerc\u00edcio","duration":"1:58","thumbnail":{"url":"http:\="" cvta9-pfans\="" maxresdefault.jpg","id":"","size":""},"type":"youtube","is_external_url":null,"hosted_url":null,"external_url":null,"inner_tab_is_content_visible":"","inner_tab_content_1":null,"inner_tab_content_2":null},{"_id":"d7afbd4","youtube_url":"https:\="" revis\u00e3o="" ii","duration":"46:08","thumbnail":{"url":"http:\="" ept0vixjnlk\="" maxresdefault.jpg","id":"","size":""},"type":"youtube","is_external_url":null,"hosted_url":null,"external_url":null,"inner_tab_is_content_visible":"","inner_tab_content_1":null,"inner_tab_content_2":null}],"inner_tab_title_1":"tab="" #1","inner_tab_title_2":"tab="" #2"}"="" data-widget_type="video-playlist.default">
+				<div class="elementor-widget-container">
+					
+		<div class="e-tabs">
+			<div class="e-tabs-main-area">
+				<div class="e-tabs-wrapper">
+					<div class="e-tabs-header">
+												<h2 class="e-tabs-title">Aulas de Demonstração</h2>
+						<div class="e-tabs-header-right-side">
+															<span class="e-tabs-videos-count">8 Videos</span>
+														<i aria-hidden="true" class="e-tabs-toggle-videos-display-button rotate-down eicon-caret-down"></i>						</div>
+					</div>
+					<div class="e-tabs-items-wrapper">
+						<div class="e-tabs-items" role="tablist">
+																								<div id="e-tab-title-5051" class="e-tab-title e-tab-desktop-title" aria-selected="true" data-tab="1" role="tab" tabindex="0" aria-controls="e-tab-content-5051">
+																					<div class="e-tab-thumbnail">
+																									<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="http://img.youtube.com/vi/Djym28n1tIA/maxresdefault.jpg"><noscript><img decoding="async" src="http://img.youtube.com/vi/Djym28n1tIA/maxresdefault.jpg" /></noscript>
+																								<span class="icon-play"><i aria-hidden="true" class="fas fa-play-circle"></i></span>
+												<span class="icon-watched"><i aria-hidden="true" class="fas fa-check-circle"></i></span>
+											</div>
+																				<h4 class="e-tab-title-text" title="Aula de revisão">
+											<a href="">
+																								Aula de revisão											</a>
+										</h4>
+																					<span class="e-tab-duration">42:11</span>
+																			</div>
+																																<div id="e-tab-title-5052" class="e-tab-title e-tab-desktop-title" aria-selected="false" data-tab="2" role="tab" tabindex="-1" aria-controls="e-tab-content-5052">
+																					<div class="e-tab-thumbnail">
+																									<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="http://img.youtube.com/vi/y1cOQL6Vm-M/maxresdefault.jpg"><noscript><img decoding="async" src="http://img.youtube.com/vi/y1cOQL6Vm-M/maxresdefault.jpg" /></noscript>
+																								<span class="icon-play"><i aria-hidden="true" class="fas fa-play-circle"></i></span>
+												<span class="icon-watched"><i aria-hidden="true" class="fas fa-check-circle"></i></span>
+											</div>
+																				<h4 class="e-tab-title-text" title="Aula de Hidrocarbonetos Gui Oliveira">
+											<a href="">
+																								Aula de Hidrocarbonetos Gui Oliveira											</a>
+										</h4>
+																					<span class="e-tab-duration">37:47</span>
+																			</div>
+																																<div id="e-tab-title-5053" class="e-tab-title e-tab-desktop-title" aria-selected="false" data-tab="3" role="tab" tabindex="-1" aria-controls="e-tab-content-5053">
+																					<div class="e-tab-thumbnail">
+																									<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="http://img.youtube.com/vi/vZKDlX6wfcQ/maxresdefault.jpg"><noscript><img decoding="async" src="http://img.youtube.com/vi/vZKDlX6wfcQ/maxresdefault.jpg" /></noscript>
+																								<span class="icon-play"><i aria-hidden="true" class="fas fa-play-circle"></i></span>
+												<span class="icon-watched"><i aria-hidden="true" class="fas fa-check-circle"></i></span>
+											</div>
+																				<h4 class="e-tab-title-text" title="Aula de Gases">
+											<a href="">
+																								Aula de Gases											</a>
+										</h4>
+																					<span class="e-tab-duration">19:31</span>
+																			</div>
+																																<div id="e-tab-title-5054" class="e-tab-title e-tab-desktop-title" aria-selected="false" data-tab="4" role="tab" tabindex="-1" aria-controls="e-tab-content-5054">
+																					<div class="e-tab-thumbnail">
+																									<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="http://img.youtube.com/vi/lLH4_gTvb9k/maxresdefault.jpg"><noscript><img decoding="async" src="http://img.youtube.com/vi/lLH4_gTvb9k/maxresdefault.jpg" /></noscript>
+																								<span class="icon-play"><i aria-hidden="true" class="fas fa-play-circle"></i></span>
+												<span class="icon-watched"><i aria-hidden="true" class="fas fa-check-circle"></i></span>
+											</div>
+																				<h4 class="e-tab-title-text" title="Resolução de Questão em Vídeo I">
+											<a href="">
+																								Resolução de Questão em Vídeo I											</a>
+										</h4>
+																					<span class="e-tab-duration">4:32</span>
+																			</div>
+																																<div id="e-tab-title-5055" class="e-tab-title e-tab-desktop-title" aria-selected="false" data-tab="5" role="tab" tabindex="-1" aria-controls="e-tab-content-5055">
+																					<div class="e-tab-thumbnail">
+																									<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="http://img.youtube.com/vi/N5MJN0ZTWzQ/maxresdefault.jpg"><noscript><img decoding="async" src="http://img.youtube.com/vi/N5MJN0ZTWzQ/maxresdefault.jpg" /></noscript>
+																								<span class="icon-play"><i aria-hidden="true" class="fas fa-play-circle"></i></span>
+												<span class="icon-watched"><i aria-hidden="true" class="fas fa-check-circle"></i></span>
+											</div>
+																				<h4 class="e-tab-title-text" title="Aulas de Ligações – Introdução I">
+											<a href="">
+																								Aulas de Ligações – Introdução I											</a>
+										</h4>
+																					<span class="e-tab-duration">16:46</span>
+																			</div>
+																																<div id="e-tab-title-5056" class="e-tab-title e-tab-desktop-title" aria-selected="false" data-tab="6" role="tab" tabindex="-1" aria-controls="e-tab-content-5056">
+																					<div class="e-tab-thumbnail">
+																									<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="http://img.youtube.com/vi/Fvz_rgje7So/maxresdefault.jpg"><noscript><img decoding="async" src="http://img.youtube.com/vi/Fvz_rgje7So/maxresdefault.jpg" /></noscript>
+																								<span class="icon-play"><i aria-hidden="true" class="fas fa-play-circle"></i></span>
+												<span class="icon-watched"><i aria-hidden="true" class="fas fa-check-circle"></i></span>
+											</div>
+																				<h4 class="e-tab-title-text" title="Experimento - Funções Inorgânicas - iQuímica">
+											<a href="">
+																								Experimento - Funções Inorgânicas - iQuímica											</a>
+										</h4>
+																					<span class="e-tab-duration">13:32</span>
+																			</div>
+																																<div id="e-tab-title-5057" class="e-tab-title e-tab-desktop-title" aria-selected="false" data-tab="7" role="tab" tabindex="-1" aria-controls="e-tab-content-5057">
+																					<div class="e-tab-thumbnail">
+																									<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="http://img.youtube.com/vi/Cvta9-pFans/maxresdefault.jpg"><noscript><img decoding="async" src="http://img.youtube.com/vi/Cvta9-pFans/maxresdefault.jpg" /></noscript>
+																								<span class="icon-play"><i aria-hidden="true" class="fas fa-play-circle"></i></span>
+												<span class="icon-watched"><i aria-hidden="true" class="fas fa-check-circle"></i></span>
+											</div>
+																				<h4 class="e-tab-title-text" title="Resolucão de Exercício">
+											<a href="">
+																								Resolucão de Exercício											</a>
+										</h4>
+																					<span class="e-tab-duration">1:58</span>
+																			</div>
+																																<div id="e-tab-title-5058" class="e-tab-title e-tab-desktop-title" aria-selected="false" data-tab="8" role="tab" tabindex="-1" aria-controls="e-tab-content-5058">
+																					<div class="e-tab-thumbnail">
+																									<img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="http://img.youtube.com/vi/EPt0ViXjnlk/maxresdefault.jpg"><noscript><img decoding="async" src="http://img.youtube.com/vi/EPt0ViXjnlk/maxresdefault.jpg" /></noscript>
+																								<span class="icon-play"><i aria-hidden="true" class="fas fa-play-circle"></i></span>
+												<span class="icon-watched"><i aria-hidden="true" class="fas fa-check-circle"></i></span>
+											</div>
+																				<h4 class="e-tab-title-text" title="Aula de revisão II">
+											<a href="">
+																								Aula de revisão II											</a>
+										</h4>
+																					<span class="e-tab-duration">46:08</span>
+																			</div>
+																					</div>
+						<div class="shadow shadow-top" aria-hidden="true"></div>
+						<div class="shadow shadow-bottom" aria-hidden="true"></div>
+					</div>
+				</div>
+
+				<div class="e-tabs-content-wrapper" role="tablist" aria-orientation="vertical">
+											<div id="e-tab-content-5051" class="e-tab-content elementor-clearfix" data-tab="1" role="tabpanel" aria-labelledby="e-tab-title-5051" tabindex="0" data-video-url="https://www.youtube.com/watch?v=Djym28n1tIA" data-video-type="youtube" data-video-title="Aula de revisão" data-video-duration="42:11">
+							<div></div>
+													</div>
+											<div id="e-tab-content-5052" class="e-tab-content elementor-clearfix" data-tab="2" role="tabpanel" aria-labelledby="e-tab-title-5052" tabindex="0" data-video-url="https://www.youtube.com/watch?v=y1cOQL6Vm-M" data-video-type="youtube" data-video-title="Aula de Hidrocarbonetos Gui Oliveira" data-video-duration="37:47" hidden="hidden">
+							<div></div>
+													</div>
+											<div id="e-tab-content-5053" class="e-tab-content elementor-clearfix" data-tab="3" role="tabpanel" aria-labelledby="e-tab-title-5053" tabindex="0" data-video-url="https://www.youtube.com/watch?v=vZKDlX6wfcQ" data-video-type="youtube" data-video-title="Aula de Gases" data-video-duration="19:31" hidden="hidden">
+							<div></div>
+													</div>
+											<div id="e-tab-content-5054" class="e-tab-content elementor-clearfix" data-tab="4" role="tabpanel" aria-labelledby="e-tab-title-5054" tabindex="0" data-video-url="https://youtu.be/lLH4_gTvb9k" data-video-type="youtube" data-video-title="Resolução de Questão em Vídeo I" data-video-duration="4:32" hidden="hidden">
+							<div></div>
+													</div>
+											<div id="e-tab-content-5055" class="e-tab-content elementor-clearfix" data-tab="5" role="tabpanel" aria-labelledby="e-tab-title-5055" tabindex="0" data-video-url="https://www.youtube.com/watch?v=N5MJN0ZTWzQ&t=1s" data-video-type="youtube" data-video-title="Aulas de Ligações – Introdução I" data-video-duration="16:46" hidden="hidden">
+							<div></div>
+													</div>
+											<div id="e-tab-content-5056" class="e-tab-content elementor-clearfix" data-tab="6" role="tabpanel" aria-labelledby="e-tab-title-5056" tabindex="0" data-video-url="https://www.youtube.com/watch?v=Fvz_rgje7So" data-video-type="youtube" data-video-title="Experimento - Funções Inorgânicas - iQuímica" data-video-duration="13:32" hidden="hidden">
+							<div></div>
+													</div>
+											<div id="e-tab-content-5057" class="e-tab-content elementor-clearfix" data-tab="7" role="tabpanel" aria-labelledby="e-tab-title-5057" tabindex="0" data-video-url="https://youtu.be/Cvta9-pFans" data-video-type="youtube" data-video-title="Resolucão de Exercício" data-video-duration="1:58" hidden="hidden">
+							<div></div>
+													</div>
+											<div id="e-tab-content-5058" class="e-tab-content elementor-clearfix" data-tab="8" role="tabpanel" aria-labelledby="e-tab-title-5058" tabindex="0" data-video-url="https://www.youtube.com/watch?v=EPt0ViXjnlk" data-video-type="youtube" data-video-title="Aula de revisão II" data-video-duration="46:08" hidden="hidden">
+							<div></div>
+													</div>
+									</div>
+			</div>
+
+			<div class="e-tabs-inner-tabs">
+																																																																															</div>
+		</div>
+						</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-6948f834 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="6948f834" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-16c500b2" data-id="16c500b2" data-element_type="column">
+			<div class="elementor-widget-wrap">
+							</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-662b232b" data-id="662b232b" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-555334c7 elementor-align-center elementor-widget elementor-widget-button" data-id="555334c7" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://checkout.paymentshub.shop/checkout/pro-77805c78-ba49-4d8f-9b36-32c45badd815">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">ENTRAR NA LISTA DE ESPERA</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-5a276729" data-id="5a276729" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-2a734807 elementor-align-center elementor-widget elementor-widget-button" data-id="2a734807" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://jthemes.net/themes/wp/olmo/pricing-packages/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Falar com a equipe</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-7b0f2690" data-id="7b0f2690" data-element_type="column">
+			<div class="elementor-widget-wrap">
+							</div>
+		</div>
+					</div>
+		</section>
+				<div class="elementor-element elementor-element-234b69d9 elementor-widget elementor-widget-olmo-divider" data-id="234b69d9" data-element_type="widget" data-widget_type="olmo-divider.default">
+				<div class="elementor-widget-container">
+					        <hr class="divider">
+						</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-4760645f elementor-reverse-mobile elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="4760645f" data-element_type="section" data-settings="{" background_background":"classic"}"="">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-4bf2f3d6" data-id="4bf2f3d6" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-338bf3 elementor-widget elementor-widget-heading" data-id="338bf3" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Garantia incondicional!</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-e825f10 elementor-widget elementor-widget-text-editor" data-id="e825f10" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Assine nosso curso, faça seu planejamento de estudos personalizado, baixe todos os materiais didáticos estude nossas aulas na plataforma e entre nos grupos de monitoria, dúvidas e suporte diretamente com professores.</p><p>Se em até <strong>7 dias </strong>não estiver satisfeito com o curso peça o cancelamento enviando apenas uma mensagem e será reembolsado integralmente sem nenhum questionamento ou pergunta.</p><p>E como presente, poderá ficar com todas as apostilas teóricas e listas de exercícios.</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-a518fe7" data-id="a518fe7" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-425876ce elementor-widget elementor-widget-image" data-id="425876ce" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img decoding="async" width="256" height="256" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20256'%3E%3C/svg%3E" class="attachment-large size-large wp-image-6313" alt="" data-lazy-srcset="https://iquimica.com.br/wp-content/uploads/2024/05/garantia.webp 256w, https://iquimica.com.br/wp-content/uploads/2024/05/garantia-150x150.webp 150w" data-lazy-sizes="(max-width: 256px) 100vw, 256px" data-lazy-src="https://iquimica.com.br/wp-content/uploads/2024/05/garantia.webp"><noscript><img loading="lazy" decoding="async" width="256" height="256" src="https://iquimica.com.br/wp-content/uploads/2024/05/garantia.webp" class="attachment-large size-large wp-image-6313" alt="" srcset="https://iquimica.com.br/wp-content/uploads/2024/05/garantia.webp 256w, https://iquimica.com.br/wp-content/uploads/2024/05/garantia-150x150.webp 150w" sizes="(max-width: 256px) 100vw, 256px" /></noscript>															</div>
+				</div>
+				<div class="elementor-element elementor-element-7bdb7d1a elementor-align-center elementor-mobile-align-center elementor-widget elementor-widget-button" data-id="7bdb7d1a" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://checkout.paymentshub.shop/checkout/pro-77805c78-ba49-4d8f-9b36-32c45badd815">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Quero aprender química!</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<div class="elementor-element elementor-element-40dada97 elementor-widget elementor-widget-html" data-id="40dada97" data-element_type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<script type="rocketlazyloadscript">window.addEventListener('DOMContentLoaded', function() {
+var wrap = $("#wrapper");
+
+wrap.on("scroll", function(e) {
+    
+ 
+  if (this.scrollTop > 147) {
+    jQuery('.botao-matricula').addClass("fix-matricula");
+  } else {
+      jQuery('.botao-matricula').removeClass("fix-matricula");
+  }
+  
+});
+});</script>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+					<script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+				const lazyloadRunObserver = () => {
+					const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+					const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+						entries.forEach( ( entry ) => {
+							if ( entry.isIntersecting ) {
+								let lazyloadBackground = entry.target;
+								if( lazyloadBackground ) {
+									lazyloadBackground.classList.add( 'e-lazyloaded' );
+								}
+								lazyloadBackgroundObserver.unobserve( entry.target );
+							}
+						});
+					}, { rootMargin: '200px 0px 200px 0px' } );
+					lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+						lazyloadBackgroundObserver.observe( lazyloadBackground );
+					} );
+				};
+				const events = [
+					'DOMContentLoaded',
+					'elementor/lazyload/observe',
+				];
+				events.forEach( ( event ) => {
+					document.addEventListener( event, lazyloadRunObserver );
+				} );
+			</script>
+			<script type="text/javascript" id="leadin-script-loader-js-js-extra">
+/* <![CDATA[ */
+var leadin_wordpress = {"userRole":"visitor","pageType":"page","leadinPluginVersion":"11.0.23"};
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/45589794.js?ver=1762796716" id="leadin-script-loader-js-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="rocket-browser-checker-js-after">
+/* <![CDATA[ */
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+/* ]]> */
+</script>
+<script type="text/javascript" id="rocket-preload-links-js-extra">
+/* <![CDATA[ */
+var RocketPreloadLinksConfig = {"excludeUris":"\/(?:.+\/)?feed(?:\/(?:.+\/?)?)?$|\/(?:.+\/)?embed\/|\/(index\\.php\/)?(.*)wp\\-json(\/.*|$)|\/refer\/|\/go\/|\/recommend\/|\/recommends\/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https:\/\/iquimica.com.br","onHoverDelay":"100","rateThrottle":"3"};
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="rocket-preload-links-js-after">
+/* <![CDATA[ */
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/themes/olmo/js/lib/bootstrap.min.js?ver=1.0" id="bootstrap-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/lib/modernizr.custom.js?ver=1762796716" id="modernizr-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/lib/jquery.easing.js?ver=1762796716" id="jquery-easing-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/lib/materialize.js?ver=1762796716" id="materialize-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/lib/jquery.appear.js?ver=1762796716" id="jquery-appear-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/lib/menu.js?ver=1762796716" id="olmo-menu-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/themes/olmo/js/lib/imagesloaded.pkgd.min.js?ver=1.0" id="imagesloaded-pkgd-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/themes/olmo/js/lib/isotope.pkgd.min.js?ver=1.0" id="isotope-pkgd-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/themes/olmo/js/lib/owl.carousel.min.js?ver=1.0" id="owl-carousel-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/themes/olmo/js/lib/jquery.magnific-popup.min.js?ver=1.0" id="magnific-popup-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/lib/jquery.fitvid.js?ver=1762796716" id="jquery-fitvid-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/lib/counter.js?ver=1762796716" id="counter-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/lib/wow.js?ver=1762796716" id="wow-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/scripts.js?ver=1762796716" id="olmo-scripts-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-includes/js/imagesloaded.min.js?ver=5.0.0" id="imagesloaded-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/plugins/elementor-pro/assets/js/webpack-pro.runtime.min.js?ver=3.11.7" id="elementor-pro-webpack-runtime-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=3.26.5" id="elementor-webpack-runtime-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=3.26.5" id="elementor-frontend-modules-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-includes/js/dist/hooks.min.js?ver=4d63a3d491d11ffd8ac6" id="wp-hooks-js"></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-includes/js/dist/i18n.min.js?ver=5e580eb46a90c2b997e6" id="wp-i18n-js"></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="wp-i18n-js-after">
+/* <![CDATA[ */
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="elementor-pro-frontend-js-before">
+/* <![CDATA[ */
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/iquimica.com.br\/wp-admin\/admin-ajax.php","nonce":"b4eceb96dc","urls":{"assets":"https:\/\/iquimica.com.br\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/iquimica.com.br\/wp-json\/"},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"}},"facebook_sdk":{"lang":"pt_BR","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/iquimica.com.br\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=3.11.7" id="elementor-pro-frontend-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3" id="jquery-ui-core-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="elementor-frontend-js-before">
+/* <![CDATA[ */
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Compartilhar no Facebook","shareOnTwitter":"Compartilhar no Twitter","pinIt":"Fixar","download":"Baixar","downloadImage":"Baixar imagem","fullscreen":"Tela cheia","zoom":"Zoom","share":"Compartilhar","playVideo":"Reproduzir v\u00eddeo","previous":"Anterior","next":"Pr\u00f3ximo","close":"Fechar","a11yCarouselPrevSlideMessage":"Slide anterior","a11yCarouselNextSlideMessage":"Pr\u00f3ximo slide","a11yCarouselFirstSlideMessage":"Este \u00e9 o primeiro slide","a11yCarouselLastSlideMessage":"Este \u00e9 o \u00faltimo slide","a11yCarouselPaginationBulletMessage":"Ir para o slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Dispositivos m\u00f3veis no modo retrato","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Dispositivos m\u00f3veis no modo paisagem","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet no modo retrato","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet no modo paisagem","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Notebook","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Tela ampla (widescreen)","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"3.26.5","is_static":false,"experimentalFeatures":{"additional_custom_breakpoints":true,"e_swiper_latest":true,"e_nested_atomic_repeaters":true,"e_onboarding":true,"e_css_smooth_scroll":true,"theme_builder_v2":true,"home_screen":true,"landing-pages":true,"nested-elements":true,"editor_v2":true,"link-in-bio":true,"floating-buttons":true,"page-transitions":true,"notes":true,"loop":true,"form-submissions":true,"e_scroll_snap":true},"urls":{"assets":"https:\/\/iquimica.com.br\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/iquimica.com.br\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/iquimica.com.br\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"23cd0b466a"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description"},"post":{"id":7064,"title":"Intensivo%202025%20-%20iQu%C3%ADmica%20-%20A%20Qu%C3%ADmica%20Direto%20at%C3%A9%20Voc%C3%AA","excerpt":"","featuredImage":false}};
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=3.26.5" id="elementor-frontend-js" defer=""></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/plugins/elementor-pro/assets/js/preloaded-elements-handlers.min.js?ver=3.11.7" id="pro-preloaded-elements-handlers-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/wp-content/themes/olmo/js/lib/scripts-elementor.js?ver=1762796728" id="olmo-elementor-js" defer=""></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-src="https://iquimica.com.br/wp-content/cache/min/1/npm/jquery-mask-plugin@1.14.16/dist/jquery.mask.min.js?ver=1762796716" defer=""></script>
+
+
+
+
+
+<script type="rocketlazyloadscript">window.addEventListener('DOMContentLoaded', function() {
+ 
+  
+ 
+    jQuery(document).ready(function(){
+
+        jQuery('#form-field-phonevalidate').mask('+55 (00) 00000-0000');
+			
+			
+			 jQuery('#form-field-phoneoriginal').mask('+55 (00) 00000-0000');
+        
+
+		
+			    jQuery(document).on('change','#form-field-phoneoriginal', function(){
+               
+						
+
+            var telefone_original_valido = jQuery(this).val()
+            const phone_correto =  telefone_original_valido.replace(/\D/g, '');
+
+                jQuery('#form-field-phone').val('+' + phone_correto);
+        });
+
+			
+			
+        
+        jQuery(document).on('change','#phone-validate', function(){
+               
+            var telefone_valido = jQuery(this).val()
+            const phone = telefone_valido.replace(/\D/g, '');
+
+                jQuery('#phone').val('+' + phone);
+        });
+
+
+
+
+    });
+	
+	
+   	 
+ 
+ });</script>
+
+
+
+
+<script type="rocketlazyloadscript">
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+
+    // Captura os valores dos parâmetros UTM
+    var utmSource = urlParams.get('utm_source');
+    var utmMedium = urlParams.get('utm_medium');
+    var utmCampaign = urlParams.get('utm_campaign');
+    var utmTerm = urlParams.get('utm_term');
+    var utmContent = urlParams.get('utm_content');
+
+    // Preenche os campos do formulário se os parâmetros UTM existirem
+    if (utmSource) {
+        const sourceField = document.querySelector('input[name="form_fields[utm_source]"]');
+        if (sourceField) sourceField.value = utmSource;
+    }
+
+    if (utmMedium) {
+        const mediumField = document.querySelector('input[name="form_fields[utm_medium]"]');
+        if (mediumField) mediumField.value = utmMedium;
+    }
+
+    if (utmCampaign) {
+        const campaignField = document.querySelector('input[name="form_fields[utm_campaign]"]');
+        if (campaignField) campaignField.value = utmCampaign;
+    }
+
+    if (utmTerm) {
+        const termField = document.querySelector('input[name="form_fields[utm_term]"]');
+        if (termField) termField.value = utmTerm;
+    }
+
+    if (utmContent) {
+        const contentField = document.querySelector('input[name="form_fields[utm_content]"]');
+        if (contentField) contentField.value = utmContent;
+    }
+});
+</script>
+
+
+<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async="" src="js/lazyload.min.js"></script>	<script>class RocketElementorAnimation{constructor(){this.deviceMode=document.createElement("span"),this.deviceMode.id="elementor-device-mode",this.deviceMode.setAttribute("class","elementor-screen-only"),document.body.appendChild(this.deviceMode)}_detectAnimations(){let t=getComputedStyle(this.deviceMode,":after").content.replace(/"/g,"");this.animationSettingKeys=this._listAnimationSettingsKeys(t),document.querySelectorAll(".elementor-invisible[data-settings]").forEach(t=>{const e=t.getBoundingClientRect();if(e.bottom>=0&&e.top<=window.innerHeight)try{this._animateElement(t)}catch(t){}})}_animateElement(t){const e=JSON.parse(t.dataset.settings),i=e._animation_delay||e.animation_delay||0,n=e[this.animationSettingKeys.find(t=>e[t])];if("none"===n)return void t.classList.remove("elementor-invisible");t.classList.remove(n),this.currentAnimation&&t.classList.remove(this.currentAnimation),this.currentAnimation=n;let s=setTimeout(()=>{t.classList.remove("elementor-invisible"),t.classList.add("animated",n),this._removeAnimationSettings(t,e)},i);window.addEventListener("rocket-startLoading",function(){clearTimeout(s)})}_listAnimationSettingsKeys(t="mobile"){const e=[""];switch(t){case"mobile":e.unshift("_mobile");case"tablet":e.unshift("_tablet");case"desktop":e.unshift("_desktop")}const i=[];return["animation","_animation"].forEach(t=>{e.forEach(e=>{i.push(t+e)})}),i}_removeAnimationSettings(t,e){this._listAnimationSettingsKeys().forEach(t=>delete e[t]),t.dataset.settings=JSON.stringify(e)}static run(){const t=new RocketElementorAnimation;requestAnimationFrame(t._detectAnimations.bind(t))}}document.addEventListener("DOMContentLoaded",RocketElementorAnimation.run);</script>
+
+
+</body></html><!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1763942530 -->
